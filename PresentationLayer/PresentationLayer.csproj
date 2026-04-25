@@ -86,6 +86,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="app.manifest" />
     <None Include="Properties\Settings.settings">
@@ -106,6 +107,18 @@
       <Project>{08df87f1-e151-4e5c-8aa1-7c1154086f60}</Project>
       <Name>BusinessLogicLayer</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FemalePerson.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\UploadImage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MalePerson.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\UploadImageGreen.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

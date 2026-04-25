@@ -20,7 +20,7 @@ namespace PresentationLayer.People
 
         private void _RefreshDataGridViewPoeple()
         {
-            dgvPeople.DataSource = clsPeople.GetAllPeople();
+            dgvPeople.DataSource = clsPerson.GetAllPeople();
         }
 
         private void frmListPeople_Load(object sender, EventArgs e)
@@ -30,10 +30,28 @@ namespace PresentationLayer.People
 
         private void btnAddPerson_Click(object sender, EventArgs e)
         {
-            frmAddUpdatePerson frm = new frmAddUpdatePerson(-1);
-            frm.ShowDialog();
+            frmAddUpdatePerson form = new frmAddUpdatePerson(-1);
+            form.ShowDialog();
 
             _RefreshDataGridViewPoeple();
         }
+
+        private void tsmEdit_Click(object sender, EventArgs e)
+        {
+            if (int.TryParse(dgvPeople.CurrentRow.Cells[0].Value.ToString(), out int personID))
+            {
+                frmAddUpdatePerson form = new frmAddUpdatePerson(personID);
+                form.ShowDialog();
+
+                _RefreshDataGridViewPoeple();
+            }
+            else
+            {
+                MessageBox.Show("there is problem happen, maybe in database");
+            }
+        }
+
+
+
     }
 }

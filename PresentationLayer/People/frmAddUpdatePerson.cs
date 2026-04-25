@@ -1,9 +1,12 @@
 ﻿using BusinessLogicLayer;
+using PresentationLayer.Properties;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,7 +20,7 @@ namespace PresentationLayer.People
 
         private enMode _Mode;
         private int _PersonID;
-        private clsPeople _Person;
+        private clsPerson _Person;
 
         public frmAddUpdatePerson(int personID)
         {
@@ -37,34 +40,299 @@ namespace PresentationLayer.People
 
         private void _RefreshComboBoxCountry()
         {
-            cbCountry.DataSource = clsCountries.GetListCountries();
+            cbCountry.DataSource = clsCountry.GetListCountries();
             cbCountry.DisplayMember = "Name";
             cbCountry.ValueMember = "ID";
-
-            // set a default value
-            cbCountry.SelectedValue = clsCountries.Find("Turkey").ID;
         }
 
-        private void _LoadFormData()
+        private void _AddPersonFormMode()
         {
+            this.Text = "Add New Person";
+            lblTitle.Text = "Add New Person";
 
+            txtID.Text = "? ? ?";
+            txtNationalNo.Text = "";
+            txtFirstName.Text = "";
+            txtSecondName.Text = "";
+            txtThirdName.Text = "";
+            txtLastName.Text = "";
+            dtpDateOfBirth.Value = dtpDateOfBirth.MaxDate;
+            rbMale.Checked = false;
+            rbFemale.Checked = false;
+            _SetImage(null);
+            btnSetImage.BackgroundImage = null;
+            cbCountry.SelectedValue = clsCountry.Find("Turkey").ID; // set country by default : turkey
+            txtPhone.Text = "";
+            txtEmail.Text = "";
+            txtAddress.Text = "";
+
+        }
+
+        private void _SetImage(string imagePath)
+        {
+            if (!string.IsNullOrEmpty(imagePath) && File.Exists(imagePath))
+            {
+                btnSetImage.Visible = false;
+                pbImage.Image = Image.FromFile(imagePath); // !! add check, if null, maybe the path not for image, pdf, gif
+                pbImage.Tag = imagePath;
+                pbImage.Visible = true;
+                btnRmoveImage.Visible = true;
+            }
+            else
+            {
+                btnSetImage.Visible = true;
+                pbImage.Image = null;
+                pbImage.Tag = "";
+                pbImage.Visible = false;
+                btnRmoveImage.Visible = false;
+            }
+        }
+
+
+        private void _UpdatePersonFormMode()
+        {
+            this.Text = "Update Person";
+            lblTitle.Text = "Update Person";
+
+            txtID.Text = _Person.ID.ToString();
+            txtNationalNo.Text = _Person.NationalNo;
+            txtFirstName.Text = _Person.FirstName;
+            txtSecondName.Text = _Person.SecondName;
+            txtThirdName.Text = _Person.ThirdName;
+            txtLastName.Text = _Person.LastName;
+            dtpDateOfBirth.Value = _Person.DateOfBirth;
+            _SetImage(_Person.ImagePath);
+            cbCountry.SelectedValue = _Person.NationalityCountryID;
+            txtPhone.Text = _Person.Phone;
+            txtEmail.Text = _Person.Email;
+            txtAddress.Text = _Person.Address;
+            
+            if (_Person.Gender == 0)
+            {
+                rbMale.Checked = true;
+                rbFemale.Checked = false;
+                btnSetImage.BackgroundImage = Resources.MalePerson;
+            }
+            else
+            {
+                rbMale.Checked = false;
+                rbFemale.Checked = true;
+                btnSetImage.BackgroundImage = Resources.FemalePerson;
+            }
+        }
+
+        private void _RefreshFormData()
+        {
+            _RefreshComboBoxCountry();
+
+            switch (_Mode)
+            {
+                case enMode.AddPerson:
+                    _Person = new clsPerson(); // new person
+                    _AddPersonFormMode();
+                    break;
+
+                case enMode.UpdatePerson:
+                    _Person = clsPerson.Find(_PersonID);
+                    if (_Person == null)
+                    {
+                        MessageBox.Show($"Person with [ {_PersonID} ] ID is not Exists");
+                        this.Close();
+                    }
+                    _UpdatePersonFormMode();
+                    break;
+            }
         }
 
         private void frmAddUpdatePerson_Load(object sender, EventArgs e)
         {
-            
-            
-            _RefreshComboBoxCountry();
-        }
+            dtpDateOfBirth.MaxDate = DateTime.Now.AddYears(-18); // youngest person year is 18
+            dtpDateOfBirth.MinDate = DateTime.Now.AddYears(-150); // oldest person years is 150
 
-        private void richTextBox1_TextChanged(object sender, EventArgs e)
-        {
+
+            _RefreshFormData();
 
         }
 
-        private void lblDateOfBirth_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
+            if (!this.ValidateChildren())
+            {
+                MessageBox.Show("Some fileds are not valide!, put the mouse over the red icon(s) to see the error", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
+            _Person.NationalNo = txtNationalNo.Text.Trim();
+            _Person.FirstName = txtFirstName.Text.Trim();
+            _Person.SecondName = txtSecondName.Text.Trim();
+            _Person.ThirdName = txtThirdName.Text.Trim();
+            _Person.LastName = txtLastName.Text.Trim();
+            _Person.DateOfBirth = dtpDateOfBirth.Value;
+            
+            if (!string.IsNullOrEmpty(pbImage.Tag.ToString()) && File.Exists(pbImage.Tag.ToString()))
+                _Person.ImagePath = pbImage.Tag.ToString();
+            else
+                _Person.ImagePath = "";
+            
+            if (rbFemale.Checked)
+                _Person.Gender = 1;
+            else
+                _Person.Gender = 0;
+
+            _Person.NationalityCountryID = ((clsCountry)cbCountry.SelectedItem).ID;
+            _Person.Phone = txtPhone.Text.Trim();
+            _Person.Email = txtEmail.Text.Trim();
+            _Person.Address = txtAddress.Text.Trim();
+
+            if (_Person.Save())
+            {
+                MessageBox.Show($"Save Person Successfully, ID = {_Person.ID}");
+                _Mode = enMode.UpdatePerson;
+            }
+            else
+            {
+                MessageBox.Show("Person NOT save", "ERROR");
+                return;
+            }
+
+            _PersonID = _Person.ID;
+            _RefreshFormData();
+
+        }
+
+        private void btnSetImage_Click(object sender, EventArgs e)
+        {
+            if (ofdImage.ShowDialog() == DialogResult.OK)
+            {
+                _SetImage(ofdImage.FileName);
+            }
+            else
+            {
+                _SetImage("");
+            }
+        }
+
+        private void btnRmoveImage_Click(object sender, EventArgs e)
+        {
+            _SetImage("");
+        }
+
+        private void rbMale_CheckedChanged(object sender, EventArgs e)
+        {
+            btnSetImage.BackgroundImage = Resources.MalePerson;
+        }
+
+        private void rbFemale_CheckedChanged(object sender, EventArgs e)
+        {
+            btnSetImage.BackgroundImage = Resources.FemalePerson;
+        }
+
+        private void ValidateEmptyTextBox(object sender, CancelEventArgs e)
+        {
+            TextBox txt = (TextBox)sender;
+
+            if (string.IsNullOrWhiteSpace(txt.Text))
+            {
+                e.Cancel = true;
+                errpAddUpdatePerson.SetError(txt, "This field is required!");
+            }
+            else
+            {
+                e.Cancel = false;
+                errpAddUpdatePerson.SetError(txt, null);
+            }
+
+        }
+
+        private void txtNationalNo_Validating(object sender, CancelEventArgs e)
+        {
+            TextBox txt = (TextBox)sender;
+
+            if (string.IsNullOrWhiteSpace(txt.Text))
+            {
+                e.Cancel = true;
+                errpAddUpdatePerson.SetError(txt, "This field is required!");
+            }
+            else if (clsPerson.Exists(txt.Text))
+            {
+                e.Cancel = true;
+                errpAddUpdatePerson.SetError(txt, "this NationalNo. is already used");
+
+                if (_Mode == enMode.UpdatePerson && _Person.NationalNo == txt.Text)
+                {
+                    e.Cancel = false;
+                    errpAddUpdatePerson.SetError(txt, null);
+                }
+            }
+            else
+            {
+                e.Cancel = false;
+                errpAddUpdatePerson.SetError(txt, null);
+            }
+
+        }
+
+        private bool isValidEmail(string email)
+        {
+            bool hasDot = false;
+            bool hasAt = false;
+            bool hasSpace = false;
+
+            for (int i = email.Length - 1; i >= 0; i--)
+            {
+                if (email[i] == '.')
+                {
+                    hasDot = true;
+                    continue;
+                }
+
+                if (email[i] == '@')
+                {
+                    hasAt = true;
+                    break;
+                }
+
+                if (email[i] == ' ')
+                {
+                    hasSpace = true;
+                    break;
+                }
+            }
+
+            return hasDot && hasAt && !hasSpace;
+        }
+
+        private void txtEmail_Validating(object sender, CancelEventArgs e)
+        {
+            TextBox txt = (TextBox)sender;
+
+            if (string.IsNullOrWhiteSpace(txt.Text))
+            {
+                e.Cancel = false;
+                errpAddUpdatePerson.SetError(txt, null);
+                return;
+            }
+
+            if(!isValidEmail(txt.Text))
+            {
+                e.Cancel = true;
+                errpAddUpdatePerson.SetError(txt, "Email format not correct");
+            }
+            else
+            {
+                e.Cancel = false;
+                errpAddUpdatePerson.SetError(txt, null);
+            }
         }
     }
 }
+
+/*
+ * 
+ * [X] validation
+ * [] image GUID save
+ * [] delete
+ * [] show details
+ * 
+ * 
+ */

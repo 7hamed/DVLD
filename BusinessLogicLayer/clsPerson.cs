@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace BusinessLogicLayer
 {
 
-    public class clsPeople
+    public class clsPerson
     {
         private enum enMode { AddNew = 1, Update = 2 };
 
@@ -25,12 +25,12 @@ namespace BusinessLogicLayer
         public string Address { get; set; }
         public string Phone { get; set; }
         public string Email { get; set; }
-        public int NationalCountryID { get; set; }
+        public int NationalityCountryID { get; set; }
         public string ImagePath { get; set; }
         
         private enMode _Mode;
 
-        public clsPeople()
+        public clsPerson()
         {
             this.ID = -1;
             this.NationalNo = "";
@@ -43,13 +43,13 @@ namespace BusinessLogicLayer
             this.Address = "";
             this.Phone = "";
             this.Email = "";
-            this.NationalCountryID = -1;
+            this.NationalityCountryID = -1;
             this.ImagePath = "";
 
             this._Mode = enMode.AddNew;
         }
 
-        private clsPeople(int id, string nationalNo, string firstName, string secondName, string thirdName, string lastName, 
+        private clsPerson(int id, string nationalNo, string firstName, string secondName, string thirdName, string lastName, 
             DateTime dateOfBirth, byte gender, string address, string phone, string email, int nationalCountryID, string imagePath)
         {
             this.ID = id;
@@ -63,13 +63,13 @@ namespace BusinessLogicLayer
             this.Address = address;
             this.Phone = phone;
             this.Email = email;
-            this.NationalCountryID = nationalCountryID;
+            this.NationalityCountryID = nationalCountryID;
             this.ImagePath = imagePath;
 
             this._Mode = enMode.Update;
         }
 
-        public static clsPeople Find(int id)
+        public static clsPerson Find(int id)
         {
             string nationalNo = "";
             string firstName = "";
@@ -84,10 +84,10 @@ namespace BusinessLogicLayer
             int nationalCountryID = -1;
             string imagePath = "";
 
-            if (clsPeopleDataAccess.GetPersonByID(id, ref nationalNo, ref firstName, ref secondName, ref thirdName, ref lastName,
+            if (clsPersonDA.GetPersonByID(id, ref nationalNo, ref firstName, ref secondName, ref thirdName, ref lastName,
                 ref dateOfBirth, ref gender, ref address, ref phone, ref email, ref nationalCountryID, ref imagePath))
             {
-                return new clsPeople(id, nationalNo, firstName, secondName, thirdName, lastName, dateOfBirth, gender, address, phone, email, nationalCountryID, imagePath);
+                return new clsPerson(id, nationalNo, firstName, secondName, thirdName, lastName, dateOfBirth, gender, address, phone, email, nationalCountryID, imagePath);
             }
             else
             {
@@ -96,7 +96,7 @@ namespace BusinessLogicLayer
 
         }
 
-        public static clsPeople Find(string nationalNo)
+        public static clsPerson Find(string nationalNo)
         {
             if (string.IsNullOrWhiteSpace(nationalNo))
                 return null;
@@ -114,10 +114,10 @@ namespace BusinessLogicLayer
             int nationalCountryID = -1;
             string imagePath = "";
 
-            if (clsPeopleDataAccess.GetPersonByNationalNo(nationalNo, ref id, ref firstName, ref secondName, ref thirdName, ref lastName,
+            if (clsPersonDA.GetPersonByNationalNo(nationalNo, ref id, ref firstName, ref secondName, ref thirdName, ref lastName,
                 ref dateOfBirth, ref gender, ref address, ref phone, ref email, ref nationalCountryID, ref imagePath))
             {
-                return new clsPeople(id, nationalNo, firstName, secondName, thirdName, lastName, dateOfBirth, gender, address, phone, email, nationalCountryID, imagePath);
+                return new clsPerson(id, nationalNo, firstName, secondName, thirdName, lastName, dateOfBirth, gender, address, phone, email, nationalCountryID, imagePath);
             }
             else
             {
@@ -128,16 +128,16 @@ namespace BusinessLogicLayer
 
         private bool _AddNewPerson()
         {
-            ID = clsPeopleDataAccess.AddNewPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
-                DateOfBirth, Gender, Address, Phone, Email, NationalCountryID, ImagePath);
+            ID = clsPersonDA.AddNewPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
+                DateOfBirth, Gender, Address, Phone, Email, NationalityCountryID, ImagePath);
 
             return (ID != -1);
         }
 
         private bool _UpdatePerson()
         {
-            return clsPeopleDataAccess.UpdatePerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
-                DateOfBirth, Gender, Address, Phone, Email, NationalCountryID, ImagePath);
+            return clsPersonDA.UpdatePerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
+                DateOfBirth, Gender, Address, Phone, Email, NationalityCountryID, ImagePath);
         }
 
         public bool Save()
@@ -166,12 +166,22 @@ namespace BusinessLogicLayer
 
         public static bool Delete(int id)
         {
-            return clsPeopleDataAccess.DeletePerson(id);
+            return clsPersonDA.DeletePerson(id);
         }
 
         public static DataTable GetAllPeople()
         {
-            return clsPeopleDataAccess.GetAllPeople();
+            return clsPersonDA.GetAllPeople();
+        }
+
+        public static bool Exists(int id)
+        {
+            return clsPersonDA.ExistsByID(id);
+        }
+
+        public static bool Exists(string nationalNo)
+        {
+            return clsPersonDA.ExistsByNationalNo(nationalNo);
         }
 
     }

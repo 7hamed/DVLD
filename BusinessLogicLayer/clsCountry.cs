@@ -8,25 +8,25 @@ using System.Threading.Tasks;
 
 namespace BusinessLogicLayer
 {
-    public class clsCountries
+    public class clsCountry
     {
         public int ID { get; set; }
         public string Name { get; set; }
 
-        private clsCountries(int id, string name)
+        private clsCountry(int id, string name)
         {
             this.ID = id;
             this.Name = name;
         }
 
-        public static List<clsCountries> GetListCountries()
+        public static List<clsCountry> GetListCountries()
         {
-            List<clsCountries> listCountries = new List<clsCountries>();
-            DataTable dt = clsCountriesDataAccess.GetAllCountries();
+            List<clsCountry> listCountries = new List<clsCountry>();
+            DataTable dt = clsCountryDA.GetAllCountries();
 
             foreach (DataRow record in dt.Rows)
             {
-                listCountries.Add(new clsCountries((int)record["CountryID"], (string)record["CountryName"]));
+                listCountries.Add(new clsCountry((int)record["CountryID"], (string)record["CountryName"]));
             }
 
             return listCountries;
@@ -34,16 +34,16 @@ namespace BusinessLogicLayer
 
         public static DataTable GetAllCountries()
         {
-            return clsCountriesDataAccess.GetAllCountries();
+            return clsCountryDA.GetAllCountries();
         }
 
-        public static clsCountries Find(int id)
+        public static clsCountry Find(int id)
         {
             string name = "";
 
-            if (clsCountriesDataAccess.GetCountryByID(id, ref name))
+            if (clsCountryDA.GetCountryByID(id, ref name))
             {
-                return new clsCountries(id, name);
+                return new clsCountry(id, name);
             }
             else
             {
@@ -51,13 +51,13 @@ namespace BusinessLogicLayer
             }
         }
 
-        public static clsCountries Find(string name)
+        public static clsCountry Find(string name)
         {
             int id = -1;
 
-            if (clsCountriesDataAccess.GetCountryByName(name, ref id))
+            if (clsCountryDA.GetCountryByName(name, ref id))
             {
-                return new clsCountries(id, name);
+                return new clsCountry(id, name);
             }
             else
             {

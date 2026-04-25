@@ -14,7 +14,7 @@ namespace Test
         {
 
 
-            DataTable dt = clsCountriesDataAccess.GetAllCountries();
+            DataTable dt = clsCountryDA.GetAllCountries();
 
             if (dt != null && dt.Rows.Count > 0)
             {

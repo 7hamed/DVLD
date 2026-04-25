@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer
 {
-    public static class clsCountriesDataAccess
+    public static class clsCountryDA
     {
         public static DataTable GetAllCountries()
         {

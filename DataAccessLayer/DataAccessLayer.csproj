@@ -41,8 +41,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="clsCountriesDataAccess.cs" />
-    <Compile Include="clsPeopleDataAccess.cs" />
+    <Compile Include="clsCountryDA.cs" />
+    <Compile Include="clsPersonDA.cs" />
     <Compile Include="clsDataAccessSettings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

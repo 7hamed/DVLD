@@ -8,16 +8,9 @@ using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 
-/*
- * 
- * CRUD : Create[X], Read[X], Update[], Delete[]
- * 
- * 
- */
-
 namespace DataAccessLayer
 {
-    public class clsPeopleDataAccess
+    public class clsPersonDA
     {
         public static bool GetPersonByID(int id, ref string nationalNo, ref string firstName, ref string secondName, ref string thirdName, ref string lastName,
             ref DateTime dateOfBirth, ref byte gender, ref string address, ref string phone, ref string email, ref int nationalityCountryID, ref string imagePath)
@@ -63,13 +56,10 @@ namespace DataAccessLayer
                     gender = (byte)reader["Gender"];
                     address = (string)reader["Address"];
                     phone = (string)reader["Phone"];
-                    email = (string)reader["Email"];
+                    email = (reader["Email"] == DBNull.Value ? "" : (string)reader["Email"]);
                     nationalityCountryID = (int)reader["NationalityCountryID"];
+                    imagePath = (reader["ImagePath"] == DBNull.Value ? "" : (string)reader["ImagePath"]);
 
-                    if (reader["ImagePath"] == DBNull.Value)
-                        imagePath = "";
-                    else
-                        imagePath = (string)reader["ImagePath"];
                 }
                 reader.Close();
 
@@ -208,22 +198,18 @@ namespace DataAccessLayer
 
             SqlCommand command = new SqlCommand(query, connection);
 
-            command.Parameters.AddWithValue("@nationalNo", nationalNo);
-            command.Parameters.AddWithValue("@firstName", firstName);
-            command.Parameters.AddWithValue("@secondName", secondName);
-            command.Parameters.AddWithValue("@thirdName", thirdName);
-            command.Parameters.AddWithValue("@lastName", lastName);
-            command.Parameters.AddWithValue("@dateOfBirth", dateOfBirth);
-            command.Parameters.AddWithValue("@gender", gender);
-            command.Parameters.AddWithValue("@address", address);
-            command.Parameters.AddWithValue("@phone", phone);
-            command.Parameters.AddWithValue("@email", email);
+            command.Parameters.AddWithValue("@nationalNo", (string.IsNullOrWhiteSpace(nationalNo) ?(object)DBNull.Value : nationalNo));
+            command.Parameters.AddWithValue("@firstName", string.IsNullOrWhiteSpace(firstName) ? (object)DBNull.Value : firstName);
+            command.Parameters.AddWithValue("@secondName", string.IsNullOrWhiteSpace(secondName) ? (object)DBNull.Value : secondName);
+            command.Parameters.AddWithValue("@thirdName", string.IsNullOrWhiteSpace(thirdName) ? (object)DBNull.Value : thirdName);
+            command.Parameters.AddWithValue("@lastName", string.IsNullOrWhiteSpace(lastName) ? (object)DBNull.Value : lastName);
+            command.Parameters.AddWithValue("@dateOfBirth", dateOfBirth == DateTime.Now ? (object)DBNull.Value : dateOfBirth);
+            command.Parameters.AddWithValue("@gender", gender == 255 ? (object)DBNull.Value : gender);
+            command.Parameters.AddWithValue("@address", string.IsNullOrWhiteSpace(address) ? (object)DBNull.Value : address);
+            command.Parameters.AddWithValue("@phone", string.IsNullOrWhiteSpace(phone) ? (object)DBNull.Value : phone);
+            command.Parameters.AddWithValue("@email", string.IsNullOrWhiteSpace(email) ? (object)DBNull.Value : email);
             command.Parameters.AddWithValue("@nationalityCountryID", nationalityCountryID);
-            
-            if(string.IsNullOrEmpty(imagePath))
-                command.Parameters.AddWithValue("@imagePath", DBNull.Value);
-            else
-                command.Parameters.AddWithValue("@imagePath", imagePath);
+            command.Parameters.AddWithValue("@imagePath", string.IsNullOrWhiteSpace(imagePath) ? (object)DBNull.Value : imagePath);
 
             try
             {
@@ -279,21 +265,19 @@ namespace DataAccessLayer
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@id", id);
-            command.Parameters.AddWithValue("@nationalNo", nationalNo);
-            command.Parameters.AddWithValue("@firstName", firstName);
-            command.Parameters.AddWithValue("@secondName", secondName);
-            command.Parameters.AddWithValue("@thirdName", thirdName);
-            command.Parameters.AddWithValue("@lastName", lastName);
-            command.Parameters.AddWithValue("@dateOfBirth", dateOfBirth);
-            command.Parameters.AddWithValue("@gender", gender);
-            command.Parameters.AddWithValue("@address", address);
-            command.Parameters.AddWithValue("@phone", phone);
-            command.Parameters.AddWithValue("@email", email);
+
+            command.Parameters.AddWithValue("@nationalNo", (string.IsNullOrWhiteSpace(nationalNo) ? (object)DBNull.Value : nationalNo));
+            command.Parameters.AddWithValue("@firstName", string.IsNullOrWhiteSpace(firstName) ? (object)DBNull.Value : firstName);
+            command.Parameters.AddWithValue("@secondName", string.IsNullOrWhiteSpace(secondName) ? (object)DBNull.Value : secondName);
+            command.Parameters.AddWithValue("@thirdName", string.IsNullOrWhiteSpace(thirdName) ? (object)DBNull.Value : thirdName);
+            command.Parameters.AddWithValue("@lastName", string.IsNullOrWhiteSpace(lastName) ? (object)DBNull.Value : lastName);
+            command.Parameters.AddWithValue("@dateOfBirth", dateOfBirth == DateTime.Now ? (object)DBNull.Value : dateOfBirth);
+            command.Parameters.AddWithValue("@gender", gender == 255 ? (object)DBNull.Value : gender);
+            command.Parameters.AddWithValue("@address", string.IsNullOrWhiteSpace(address) ? (object)DBNull.Value : address);
+            command.Parameters.AddWithValue("@phone", string.IsNullOrWhiteSpace(phone) ? (object)DBNull.Value : phone);
+            command.Parameters.AddWithValue("@email", string.IsNullOrWhiteSpace(email) ? (object)DBNull.Value : email);
             command.Parameters.AddWithValue("@nationalityCountryID", nationalityCountryID);
-            if (string.IsNullOrEmpty(imagePath))
-                command.Parameters.AddWithValue("@imagePath", DBNull.Value);
-            else
-                command.Parameters.AddWithValue("@imagePath", imagePath);
+            command.Parameters.AddWithValue("@imagePath", string.IsNullOrWhiteSpace(imagePath) ? (object)DBNull.Value : imagePath);
 
             try
             {
@@ -341,6 +325,66 @@ namespace DataAccessLayer
             }
 
             return (affectedRows > 0);
+        }
+
+        public static bool ExistsByID(int id)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"select 1 from People where PersonID = @id";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@id", id);
+
+            try
+            {
+                connection.Open();
+
+                isFound = (command.ExecuteScalar() != null);
+            }
+            catch (Exception ex)
+            {
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
+
+        public static bool ExistsByNationalNo(string nationalNo)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"select 1 from People where NationalNo = @nationalNo";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@nationalNo", nationalNo);
+
+            try
+            {
+                connection.Open();
+
+                isFound = (command.ExecuteScalar() != null);
+            }
+            catch (Exception ex)
+            {
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
         }
 
     }
