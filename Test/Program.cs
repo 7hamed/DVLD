@@ -14,31 +14,39 @@ namespace Test
         {
 
 
-
-            int idToDelete = 1030; // ⚠️ change to a real ID
-
-            bool result = clsPeopleDataAccess.DeletePerson(idToDelete);
-
-            Console.WriteLine(result ? "Delete SUCCESS" : "Delete FAILED");
-
-
-
-
-            DataTable dt = clsPeopleDataAccess.GetAllPeople();
+            DataTable dt = clsCountriesDataAccess.GetAllCountries();
 
             if (dt != null && dt.Rows.Count > 0)
             {
+                Console.WriteLine("Countries List:\n");
+
+                // Print column names
+                foreach (DataColumn column in dt.Columns)
+                {
+                    Console.Write(column.ColumnName + "\t");
+                }
+
+                Console.WriteLine("\n----------------------------------");
+
+                // Print rows
                 foreach (DataRow row in dt.Rows)
                 {
-                    Console.WriteLine(
-                        $"ID: {row["PersonID"]}, Name: {row["FirstName"]} {row["LastName"]}"
-                    );
+                    foreach (var item in row.ItemArray)
+                    {
+                        Console.Write(item.ToString() + "\t");
+                    }
+                    Console.WriteLine();
                 }
             }
             else
             {
-                Console.WriteLine("No data found or error occurred.");
+                Console.WriteLine("No data found or an error occurred.");
             }
+
+            Console.WriteLine("\nPress any key to exit...");
+            Console.ReadKey();
+
+
         }
     }
 }

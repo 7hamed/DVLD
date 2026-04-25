@@ -7,14 +7,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PresentationLayer.People;
 
 namespace PresentationLayer
 {
-    public partial class Form1 : Form
+    public partial class frmMainScreen : Form
     {
-        public Form1()
+        public frmMainScreen()
         {
             InitializeComponent();
+        }
+
+        private void tsmiPeople_Click(object sender, EventArgs e)
+        {
+            frmListPeople frm = new frmListPeople();
+            frm.ShowDialog();
         }
     }
 }

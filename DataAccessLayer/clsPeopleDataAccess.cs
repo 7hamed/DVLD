@@ -87,6 +87,75 @@ namespace DataAccessLayer
             return isFound;
         }
 
+        public static bool GetPersonByNationalNo(string nationalNo, ref int id, ref string firstName, ref string secondName, ref string thirdName, ref string lastName,
+            ref DateTime dateOfBirth, ref byte gender, ref string address, ref string phone, ref string email, ref int nationalityCountryID, ref string imagePath)
+        {
+            bool isFound = false;
+
+            id = -1;
+            firstName = "";
+            secondName = "";
+            thirdName = "";
+            lastName = "";
+            dateOfBirth = DateTime.Now;
+            gender = 255;
+            address = "";
+            phone = "";
+            email = "";
+            nationalityCountryID = -1;
+            imagePath = "";
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "select * from People where NationalNo = @nationalNo";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@nationalNo", nationalNo);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    isFound = true;
+
+                    id = (int)reader["PersonID"];
+                    firstName = (string)reader["FirstName"];
+                    secondName = (string)reader["SecondName"];
+                    thirdName = (string)reader["ThirdName"];
+                    lastName = (string)reader["LastName"];
+                    dateOfBirth = (DateTime)reader["DateOfBirth"];
+                    gender = (byte)reader["Gender"];
+                    address = (string)reader["Address"];
+                    phone = (string)reader["Phone"];
+                    email = (string)reader["Email"];
+                    nationalityCountryID = (int)reader["NationalityCountryID"];
+
+                    if (reader["ImagePath"] == DBNull.Value)
+                        imagePath = "";
+                    else
+                        imagePath = (string)reader["ImagePath"];
+                }
+                reader.Close();
+
+            }
+            catch (Exception ex)
+            {
+                // log : write all errors
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
+
+
         public static DataTable GetAllPeople()
         {
             DataTable dt = new DataTable();
