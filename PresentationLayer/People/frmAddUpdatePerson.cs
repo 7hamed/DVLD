@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlTypes;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -17,10 +18,12 @@ namespace PresentationLayer.People
     public partial class frmAddUpdatePerson : Form
     {
         private enum enMode { AddPerson = 1, UpdatePerson = 2}
+        private enum enGender { Male = 0, Female = 1 } // enum for gender, to make the code more readable
 
         private enMode _Mode;
         private int _PersonID;
         private clsPerson _Person;
+        private string _LastImagePathGUID;
 
         public frmAddUpdatePerson(int personID = -1)
         {
@@ -73,16 +76,14 @@ namespace PresentationLayer.People
             if (!string.IsNullOrEmpty(imagePath) && File.Exists(imagePath))
             {
                 btnSetImage.Visible = false;
-                pbImage.Image = Image.FromFile(imagePath); // !! add check, if null, maybe the path not for image, pdf, gif
-                pbImage.Tag = imagePath;
+                pbImage.ImageLocation = imagePath;  // !! check if the file is Image like PNG, JPNG
                 pbImage.Visible = true;
                 btnRmoveImage.Visible = true;
             }
             else
             {
                 btnSetImage.Visible = true;
-                pbImage.Image = null;
-                pbImage.Tag = "";
+                pbImage.ImageLocation = null;
                 pbImage.Visible = false;
                 btnRmoveImage.Visible = false;
             }
@@ -107,17 +108,17 @@ namespace PresentationLayer.People
             txtEmail.Text = _Person.Email;
             txtAddress.Text = _Person.Address;
             
-            if (_Person.Gender == 0)
+            if (_Person.Gender == (byte)enGender.Male)
             {
                 rbMale.Checked = true;
                 rbFemale.Checked = false;
-                btnSetImage.BackgroundImage = Resources.MalePerson;
+                //btnSetImage.BackgroundImage = Resources.MalePerson;
             }
             else
             {
                 rbMale.Checked = false;
                 rbFemale.Checked = true;
-                btnSetImage.BackgroundImage = Resources.FemalePerson;
+                //btnSetImage.BackgroundImage = Resources.FemalePerson;
             }
         }
 
@@ -130,6 +131,7 @@ namespace PresentationLayer.People
                 case enMode.AddPerson:
                     _Person = new clsPerson(); // new person
                     _AddPersonFormMode();
+                    _LastImagePathGUID = null;
                     break;
 
                 case enMode.UpdatePerson:
@@ -140,6 +142,7 @@ namespace PresentationLayer.People
                         this.Close();
                     }
                     _UpdatePersonFormMode();
+                    _LastImagePathGUID = _Person.ImagePath;
                     break;
             }
         }
@@ -153,6 +156,7 @@ namespace PresentationLayer.People
             _RefreshFormData();
 
         }
+
 
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -168,18 +172,18 @@ namespace PresentationLayer.People
             _Person.ThirdName = txtThirdName.Text.Trim();
             _Person.LastName = txtLastName.Text.Trim();
             _Person.DateOfBirth = dtpDateOfBirth.Value;
-            
-            if (!string.IsNullOrEmpty(pbImage.Tag.ToString()) && File.Exists(pbImage.Tag.ToString()))
-                _Person.ImagePath = pbImage.Tag.ToString();
+
+            if (File.Exists(pbImage.ImageLocation))
+                _Person.ImagePath = pbImage.ImageLocation;
             else
                 _Person.ImagePath = "";
-            
-            if (rbFemale.Checked)
-                _Person.Gender = 1;
-            else
-                _Person.Gender = 0;
 
-            //_Person.NationalityCountryID = ((clsCountry)cbCountry.SelectedItem).ID;
+
+            if (rbFemale.Checked)
+                _Person.Gender = (byte)enGender.Female;
+            else
+                _Person.Gender = (byte)enGender.Male;
+
             _Person.NationalityCountryID = (int)cbCountry.SelectedValue;
             _Person.Phone = txtPhone.Text.Trim();
             _Person.Email = txtEmail.Text.Trim();
@@ -209,13 +213,13 @@ namespace PresentationLayer.People
             }
             else
             {
-                _SetImage("");
+                _SetImage(null);
             }
         }
 
         private void btnRmoveImage_Click(object sender, EventArgs e)
         {
-            _SetImage("");
+            _SetImage(null);
         }
 
         private void rbMale_CheckedChanged(object sender, EventArgs e)

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlTypes;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,6 +30,7 @@ namespace BusinessLogicLayer
         public string ImagePath { get; set; }
         
         private enMode _Mode;
+        private string _ImagePathGUID;
 
         public clsPerson()
         {
@@ -47,6 +49,7 @@ namespace BusinessLogicLayer
             this.ImagePath = "";
 
             this._Mode = enMode.AddNew;
+            this._ImagePathGUID = "";
         }
 
         private clsPerson(int id, string nationalNo, string firstName, string secondName, string thirdName, string lastName, 
@@ -67,6 +70,7 @@ namespace BusinessLogicLayer
             this.ImagePath = imagePath;
 
             this._Mode = enMode.Update;
+            this._ImagePathGUID = this.ImagePath;
         }
 
         public static clsPerson Find(int id)
@@ -126,8 +130,29 @@ namespace BusinessLogicLayer
 
         }
 
+        private string _SaveImageGUID()
+        {
+            string imageNewPath = null;
+
+            if (ImagePath == _ImagePathGUID) // dont do anything
+                return ImagePath;
+
+            if (File.Exists(ImagePath)) // should we do a copy: YES we have new image, NO its empty
+            {
+                imageNewPath = Path.Combine(clsGlobal.PersonImagesFolderPath, Guid.NewGuid().ToString() + Path.GetExtension(ImagePath));
+                File.Copy(ImagePath, imageNewPath);
+            }
+
+            if (File.Exists(_ImagePathGUID)) // if the old one exist delete it
+                File.Delete(_ImagePathGUID);
+
+            return imageNewPath;
+        }
+
         private bool _AddNewPerson()
         {
+            ImagePath = _SaveImageGUID();
+
             ID = clsPersonDA.AddNewPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
                 DateOfBirth, Gender, Address, Phone, Email, NationalityCountryID, ImagePath);
 
@@ -136,6 +161,8 @@ namespace BusinessLogicLayer
 
         private bool _UpdatePerson()
         {
+            ImagePath = _SaveImageGUID();
+
             return clsPersonDA.UpdatePerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
                 DateOfBirth, Gender, Address, Phone, Email, NationalityCountryID, ImagePath);
         }
@@ -166,7 +193,15 @@ namespace BusinessLogicLayer
 
         public static bool Delete(int id)
         {
-            return clsPersonDA.DeletePerson(id);
+            string imagePath = Find(id).ImagePath;
+
+            if (clsPersonDA.DeletePerson(id))
+            {
+                if(File.Exists(imagePath)) File.Delete(imagePath);
+                return true;
+            }
+
+            return false;
         }
 
         public static DataTable GetAllPeople()
