@@ -22,7 +22,7 @@ namespace PresentationLayer.People
         private int _PersonID;
         private clsPerson _Person;
 
-        public frmAddUpdatePerson(int personID)
+        public frmAddUpdatePerson(int personID = -1)
         {
             InitializeComponent();
 
@@ -179,7 +179,8 @@ namespace PresentationLayer.People
             else
                 _Person.Gender = 0;
 
-            _Person.NationalityCountryID = ((clsCountry)cbCountry.SelectedItem).ID;
+            //_Person.NationalityCountryID = ((clsCountry)cbCountry.SelectedItem).ID;
+            _Person.NationalityCountryID = (int)cbCountry.SelectedValue;
             _Person.Phone = txtPhone.Text.Trim();
             _Person.Email = txtEmail.Text.Trim();
             _Person.Address = txtAddress.Text.Trim();

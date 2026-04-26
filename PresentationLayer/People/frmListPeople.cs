@@ -51,7 +51,15 @@ namespace PresentationLayer.People
             }
         }
 
+        private void tsmDelete_Click(object sender, EventArgs e)
+        {
+            int personID = (int)dgvPeople.CurrentRow.Cells[0].Value;
+            if (!clsPerson.Delete(personID))
+            {
+                MessageBox.Show($"Person with [ {personID} ] ID, NOT Deleted.\nit has Data linked to it");
+            }
 
-
+            _RefreshDataGridViewPoeple();
+        }
     }
 }

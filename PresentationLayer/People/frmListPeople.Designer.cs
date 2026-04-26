@@ -33,7 +33,6 @@
             this.cmsListPeople = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.tsmShowDetails = new System.Windows.Forms.ToolStripMenuItem();
             this.btnAddPerson = new System.Windows.Forms.Button();
-            this.pbPersonImage = new System.Windows.Forms.PictureBox();
             this.lblTitle = new System.Windows.Forms.Label();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.lblFilterBy = new System.Windows.Forms.Label();
@@ -43,6 +42,7 @@
             this.tsmDelete = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmSendEmail = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmPhoneCall = new System.Windows.Forms.ToolStripMenuItem();
+            this.pbPersonImage = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPeople)).BeginInit();
             this.cmsListPeople.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonImage)).BeginInit();
@@ -76,7 +76,7 @@
             this.tsmSendEmail,
             this.tsmPhoneCall});
             this.cmsListPeople.Name = "cmsListPeople";
-            this.cmsListPeople.Size = new System.Drawing.Size(188, 148);
+            this.cmsListPeople.Size = new System.Drawing.Size(211, 176);
             // 
             // tsmShowDetails
             // 
@@ -95,16 +95,6 @@
             this.btnAddPerson.Text = "Add";
             this.btnAddPerson.UseVisualStyleBackColor = true;
             this.btnAddPerson.Click += new System.EventHandler(this.btnAddPerson_Click);
-            // 
-            // pbPersonImage
-            // 
-            this.pbPersonImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pbPersonImage.Location = new System.Drawing.Point(494, 12);
-            this.pbPersonImage.Name = "pbPersonImage";
-            this.pbPersonImage.Size = new System.Drawing.Size(143, 126);
-            this.pbPersonImage.TabIndex = 2;
-            this.pbPersonImage.TabStop = false;
             // 
             // lblTitle
             // 
@@ -164,6 +154,7 @@
             this.tsmDelete.Name = "tsmDelete";
             this.tsmDelete.Size = new System.Drawing.Size(210, 24);
             this.tsmDelete.Text = "Delete";
+            this.tsmDelete.Click += new System.EventHandler(this.tsmDelete_Click);
             // 
             // tsmSendEmail
             // 
@@ -176,6 +167,16 @@
             this.tsmPhoneCall.Name = "tsmPhoneCall";
             this.tsmPhoneCall.Size = new System.Drawing.Size(210, 24);
             this.tsmPhoneCall.Text = "Phone Call";
+            // 
+            // pbPersonImage
+            // 
+            this.pbPersonImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pbPersonImage.Location = new System.Drawing.Point(494, 12);
+            this.pbPersonImage.Name = "pbPersonImage";
+            this.pbPersonImage.Size = new System.Drawing.Size(143, 126);
+            this.pbPersonImage.TabIndex = 2;
+            this.pbPersonImage.TabStop = false;
             // 
             // frmListPeople
             // 
