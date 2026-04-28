@@ -219,5 +219,10 @@ namespace BusinessLogicLayer
             return clsPersonDA.ExistsByNationalNo(nationalNo);
         }
 
+        public string FullName()
+        {
+            return FirstName + " " + SecondName + " " + ThirdName + " " + LastName;
+        }
+
     }
 }

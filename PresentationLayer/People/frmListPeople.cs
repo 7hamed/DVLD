@@ -61,5 +61,18 @@ namespace PresentationLayer.People
 
             _RefreshDataGridViewPoeple();
         }
+
+        private void tsmAddNewPerson_Click(object sender, EventArgs e)
+        {
+            btnAddPerson.PerformClick();
+        }
+
+        private void tsmShowDetails_Click(object sender, EventArgs e)
+        {
+            frmShowDetailsPerson form = new frmShowDetailsPerson((int)dgvPeople.CurrentRow.Cells[0].Value);
+            form.ShowDialog();
+
+            _RefreshDataGridViewPoeple(); // no need to refresh, but if the system in paralel use, there is need to refresh any time...
+        }
     }
 }

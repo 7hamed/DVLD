@@ -332,12 +332,3 @@ namespace PresentationLayer.People
     }
 }
 
-/*
- * 
- * [X] validation
- * [] image GUID save
- * [] delete
- * [] show details
- * 
- * 
- */

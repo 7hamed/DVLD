@@ -61,13 +61,13 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.ofdImage = new System.Windows.Forms.OpenFileDialog();
+            this.errpAddUpdatePerson = new System.Windows.Forms.ErrorProvider(this.components);
             this.btnSetImage = new System.Windows.Forms.Button();
             this.pbImage = new System.Windows.Forms.PictureBox();
-            this.errpAddUpdatePerson = new System.Windows.Forms.ErrorProvider(this.components);
             this.gbPersonalInfo.SuspendLayout();
             this.gbContactInfo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbImage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errpAddUpdatePerson)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbImage)).BeginInit();
             this.SuspendLayout();
             // 
             // txtNationalNo
@@ -423,6 +423,10 @@
             this.lblTitle.Text = "---";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // errpAddUpdatePerson
+            // 
+            this.errpAddUpdatePerson.ContainerControl = this;
+            // 
             // btnSetImage
             // 
             this.btnSetImage.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
@@ -443,12 +447,9 @@
             this.pbImage.Location = new System.Drawing.Point(573, 89);
             this.pbImage.Name = "pbImage";
             this.pbImage.Size = new System.Drawing.Size(130, 130);
+            this.pbImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbImage.TabIndex = 10;
             this.pbImage.TabStop = false;
-            // 
-            // errpAddUpdatePerson
-            // 
-            this.errpAddUpdatePerson.ContainerControl = this;
             // 
             // frmAddUpdatePerson
             // 
@@ -458,6 +459,7 @@
             this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(830, 552);
+            this.ControlBox = false;
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSave);
@@ -474,8 +476,8 @@
             this.gbPersonalInfo.PerformLayout();
             this.gbContactInfo.ResumeLayout(false);
             this.gbContactInfo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbImage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errpAddUpdatePerson)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbImage)).EndInit();
             this.ResumeLayout(false);
 
         }
