@@ -48,39 +48,39 @@
             this.tsmiAccountSettings});
             this.msMainScreen.Location = new System.Drawing.Point(0, 0);
             this.msMainScreen.Name = "msMainScreen";
-            this.msMainScreen.Size = new System.Drawing.Size(1077, 28);
+            this.msMainScreen.Size = new System.Drawing.Size(1077, 30);
             this.msMainScreen.TabIndex = 0;
             this.msMainScreen.Text = "menuStrip1";
             // 
             // tsmiApplications
             // 
             this.tsmiApplications.Name = "tsmiApplications";
-            this.tsmiApplications.Size = new System.Drawing.Size(106, 24);
+            this.tsmiApplications.Size = new System.Drawing.Size(106, 26);
             this.tsmiApplications.Text = "Applications";
             // 
             // tsmiPeople
             // 
             this.tsmiPeople.Name = "tsmiPeople";
-            this.tsmiPeople.Size = new System.Drawing.Size(68, 24);
+            this.tsmiPeople.Size = new System.Drawing.Size(68, 26);
             this.tsmiPeople.Text = "People";
             this.tsmiPeople.Click += new System.EventHandler(this.tsmiPeople_Click);
             // 
             // tsmiDrivers
             // 
             this.tsmiDrivers.Name = "tsmiDrivers";
-            this.tsmiDrivers.Size = new System.Drawing.Size(69, 24);
+            this.tsmiDrivers.Size = new System.Drawing.Size(69, 26);
             this.tsmiDrivers.Text = "Drivers";
             // 
             // tsmiUsers
             // 
             this.tsmiUsers.Name = "tsmiUsers";
-            this.tsmiUsers.Size = new System.Drawing.Size(58, 24);
+            this.tsmiUsers.Size = new System.Drawing.Size(58, 26);
             this.tsmiUsers.Text = "Users";
             // 
             // tsmiAccountSettings
             // 
             this.tsmiAccountSettings.Name = "tsmiAccountSettings";
-            this.tsmiAccountSettings.Size = new System.Drawing.Size(134, 24);
+            this.tsmiAccountSettings.Size = new System.Drawing.Size(134, 26);
             this.tsmiAccountSettings.Text = "Account Settings";
             // 
             // frmMainScreen
@@ -89,6 +89,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1077, 562);
             this.Controls.Add(this.msMainScreen);
+            this.IsMdiContainer = true;
             this.MainMenuStrip = this.msMainScreen;
             this.Name = "frmMainScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

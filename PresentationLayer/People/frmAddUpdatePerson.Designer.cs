@@ -98,7 +98,6 @@
             this.txtThirdName.Name = "txtThirdName";
             this.txtThirdName.Size = new System.Drawing.Size(200, 26);
             this.txtThirdName.TabIndex = 3;
-            this.txtThirdName.Validating += new System.ComponentModel.CancelEventHandler(this.ValidateEmptyTextBox);
             // 
             // txtSecondName
             // 
@@ -468,6 +467,7 @@
             this.Controls.Add(this.pbImage);
             this.Controls.Add(this.gbPersonalInfo);
             this.Controls.Add(this.gbContactInfo);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "frmAddUpdatePerson";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmAddUpdatePerson";

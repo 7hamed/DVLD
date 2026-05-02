@@ -50,7 +50,7 @@ namespace DataAccessLayer
                     nationalNo = (string)reader["NationalNo"];
                     firstName = (string)reader["FirstName"];
                     secondName = (string)reader["SecondName"];
-                    thirdName = (string)reader["ThirdName"];
+                    thirdName = (reader["ThirdName"] == DBNull.Value ? "" : (string)reader["ThirdName"]);
                     lastName = (string)reader["LastName"];
                     dateOfBirth = (DateTime)reader["DateOfBirth"];
                     gender = (byte)reader["Gender"];
@@ -115,19 +115,16 @@ namespace DataAccessLayer
                     id = (int)reader["PersonID"];
                     firstName = (string)reader["FirstName"];
                     secondName = (string)reader["SecondName"];
-                    thirdName = (string)reader["ThirdName"];
+                    thirdName = (reader["ThirdName"] == DBNull.Value ? "" : (string)reader["ThirdName"]);
                     lastName = (string)reader["LastName"];
                     dateOfBirth = (DateTime)reader["DateOfBirth"];
                     gender = (byte)reader["Gender"];
                     address = (string)reader["Address"];
                     phone = (string)reader["Phone"];
-                    email = (string)reader["Email"];
+                    email = (reader["Email"] == DBNull.Value ? "" : (string)reader["Email"]);
                     nationalityCountryID = (int)reader["NationalityCountryID"];
+                    imagePath = (reader["ImagePath"] == DBNull.Value ? "" : (string)reader["ImagePath"]);
 
-                    if (reader["ImagePath"] == DBNull.Value)
-                        imagePath = "";
-                    else
-                        imagePath = (string)reader["ImagePath"];
                 }
                 reader.Close();
 
@@ -152,7 +149,12 @@ namespace DataAccessLayer
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "select * from People";
+            string query = @"SELECT p.PersonID, p.NationalNo, p.FirstName, p.SecondName, p.ThirdName, p.LastName, p.DateOfBirth, p.Gender,
+                            CASE
+	                            WHEN p.Gender = 0 THEN 'Male'
+	                            ELSE 'Female'
+                            END AS GenderCaption, p.Address, p.Phone, p.Email, p.NationalityCountryID, c.CountryName, p.ImagePath
+                            FROM People p LEFT JOIN Countries c ON p.NationalityCountryID = c.CountryID";
 
             SqlCommand command = new SqlCommand(query, connection);
 

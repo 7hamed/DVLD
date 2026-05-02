@@ -12,11 +12,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PresentationLayer.Classes;
+
+// do a Delegate to return PersonID
 
 namespace PresentationLayer.People
 {
     public partial class frmAddUpdatePerson : Form
     {
+        public delegate void DataBackHandlerEvent(int data);
+        public DataBackHandlerEvent DataBack;
+
         private enum enMode { AddPerson = 1, UpdatePerson = 2}
         private enum enGender { Male = 0, Female = 1 } // enum for gender, to make the code more readable
 
@@ -193,6 +199,8 @@ namespace PresentationLayer.People
             {
                 MessageBox.Show($"Save Person Successfully, ID = {_Person.ID}");
                 _Mode = enMode.UpdatePerson;
+
+                DataBack?.Invoke(_Person.ID);
             }
             else
             {
@@ -207,6 +215,10 @@ namespace PresentationLayer.People
 
         private void btnSetImage_Click(object sender, EventArgs e)
         {
+            ofdImage.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif";
+            ofdImage.FilterIndex = 1;
+            ofdImage.RestoreDirectory = true;
+
             if (ofdImage.ShowDialog() == DialogResult.OK)
             {
                 _SetImage(ofdImage.FileName);
@@ -258,16 +270,10 @@ namespace PresentationLayer.People
                 e.Cancel = true;
                 errpAddUpdatePerson.SetError(txt, "This field is required!");
             }
-            else if (clsPerson.Exists(txt.Text))
+            else if (txtNationalNo.Text != _Person.NationalNo && clsPerson.Exists(txt.Text))
             {
                 e.Cancel = true;
                 errpAddUpdatePerson.SetError(txt, "this NationalNo. is already used");
-
-                if (_Mode == enMode.UpdatePerson && _Person.NationalNo == txt.Text)
-                {
-                    e.Cancel = false;
-                    errpAddUpdatePerson.SetError(txt, null);
-                }
             }
             else
             {
@@ -275,36 +281,6 @@ namespace PresentationLayer.People
                 errpAddUpdatePerson.SetError(txt, null);
             }
 
-        }
-
-        private bool isValidEmail(string email)
-        {
-            bool hasDot = false;
-            bool hasAt = false;
-            bool hasSpace = false;
-
-            for (int i = email.Length - 1; i >= 0; i--)
-            {
-                if (email[i] == '.')
-                {
-                    hasDot = true;
-                    continue;
-                }
-
-                if (email[i] == '@')
-                {
-                    hasAt = true;
-                    break;
-                }
-
-                if (email[i] == ' ')
-                {
-                    hasSpace = true;
-                    break;
-                }
-            }
-
-            return hasDot && hasAt && !hasSpace;
         }
 
         private void txtEmail_Validating(object sender, CancelEventArgs e)
@@ -318,7 +294,7 @@ namespace PresentationLayer.People
                 return;
             }
 
-            if(!isValidEmail(txt.Text))
+            if(!clsValidation.isValidEmail(txt.Text))
             {
                 e.Cancel = true;
                 errpAddUpdatePerson.SetError(txt, "Email format not correct");

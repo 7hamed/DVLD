@@ -1,4 +1,5 @@
-﻿using DataAccessLayer;
+﻿using BusinessLogicLayer.Classes;
+using DataAccessLayer;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -139,12 +140,21 @@ namespace BusinessLogicLayer
 
             if (File.Exists(ImagePath)) // should we do a copy: YES we have new image, NO its empty
             {
-                imageNewPath = Path.Combine(clsGlobal.PersonImagesFolderPath, Guid.NewGuid().ToString() + Path.GetExtension(ImagePath));
-                File.Copy(ImagePath, imageNewPath);
+                if (!Directory.Exists(clsAppConfig.PersonImagesFolderPath)) Directory.CreateDirectory(clsAppConfig.PersonImagesFolderPath);
+
+                imageNewPath = Path.Combine(clsAppConfig.PersonImagesFolderPath, Guid.NewGuid().ToString() + Path.GetExtension(ImagePath));
+                File.Copy(ImagePath, imageNewPath, true);
             }
 
             if (File.Exists(_ImagePathGUID)) // if the old one exist delete it
-                File.Delete(_ImagePathGUID);
+                try
+                {
+                    File.Delete(_ImagePathGUID);
+                }
+                catch (IOException ex)
+                {
+                    // log it later
+                }
 
             return imageNewPath;
         }

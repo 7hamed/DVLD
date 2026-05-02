@@ -17,7 +17,8 @@ namespace PresentationLayer.People
         private enum enGender { Male = 0, Female = 1}
 
         private clsPerson _Person;
-        public bool isPersonExist { get; set; }
+        public clsPerson SelectedPersonInfo { get { return _Person; } }
+        public bool isPersonExist { get; private set; }
 
         public ctrlPersonCard()
         {
@@ -38,7 +39,15 @@ namespace PresentationLayer.People
             lblPhone.Text = _Person.Phone;
             lblEmail.Text = _Person.Email;
 
-            pbImage.ImageLocation = _Person.ImagePath;
+            if (string.IsNullOrEmpty(_Person.ImagePath))
+            {
+                if (_Person.Gender == (byte)enGender.Male)
+                    pbImage.Image = Resources.MalePerson;
+                else
+                    pbImage.Image = Resources.FemalePerson;
+            }
+            else
+                pbImage.ImageLocation = _Person.ImagePath;
         }
 
         private void _FillNotExistData()
@@ -68,7 +77,7 @@ namespace PresentationLayer.People
         {
             isPersonExist = ((_Person = clsPerson.Find(id)) != null);
 
-            lblID.Text = id.ToString();
+            //lblID.Text = id.ToString();
 
             if (isPersonExist)
             {
@@ -80,6 +89,32 @@ namespace PresentationLayer.People
             }
 
             return isPersonExist;
+        }
+
+        public bool LoadPersonData(string NationlaNo)
+        {
+            isPersonExist = ((_Person = clsPerson.Find(NationlaNo)) != null);
+
+            //lblID.Text = _Person.ID.ToString();
+
+            if (isPersonExist)
+            {
+                _FillPersonData();
+            }
+            else
+            {
+                MessageBox.Show($"Person with [ {NationlaNo} ] NationalNo NOT Found.");
+            }
+
+            return isPersonExist;
+        }
+
+        private void llEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmAddUpdatePerson form = new frmAddUpdatePerson(_Person.ID);
+            form.ShowDialog();
+
+            LoadPersonData(_Person.ID);
         }
     }
 }

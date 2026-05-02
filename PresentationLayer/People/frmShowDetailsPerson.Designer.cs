@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.lblTitle = new System.Windows.Forms.Label();
-            this.llEditPerson = new System.Windows.Forms.LinkLabel();
             this.btnClose = new System.Windows.Forms.Button();
             this.ctrlPersonCardMain = new PresentationLayer.People.ctrlPersonCard();
             this.SuspendLayout();
@@ -44,18 +43,6 @@
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Person Details";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // llEditPerson
-            // 
-            this.llEditPerson.AutoSize = true;
-            this.llEditPerson.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.llEditPerson.Location = new System.Drawing.Point(32, 380);
-            this.llEditPerson.Name = "llEditPerson";
-            this.llEditPerson.Size = new System.Drawing.Size(128, 20);
-            this.llEditPerson.TabIndex = 2;
-            this.llEditPerson.TabStop = true;
-            this.llEditPerson.Text = "Edit Person Info\r\n";
-            this.llEditPerson.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.llEditPerson_LinkClicked);
             // 
             // btnClose
             // 
@@ -73,7 +60,6 @@
             // 
             // ctrlPersonCardMain
             // 
-            this.ctrlPersonCardMain.isPersonExist = false;
             this.ctrlPersonCardMain.Location = new System.Drawing.Point(12, 78);
             this.ctrlPersonCardMain.Name = "ctrlPersonCardMain";
             this.ctrlPersonCardMain.Size = new System.Drawing.Size(867, 338);
@@ -88,14 +74,13 @@
             this.ClientSize = new System.Drawing.Size(854, 478);
             this.ControlBox = false;
             this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.llEditPerson);
             this.Controls.Add(this.ctrlPersonCardMain);
             this.Controls.Add(this.lblTitle);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "frmShowDetailsPerson";
             this.Text = "Person Details";
             this.Load += new System.EventHandler(this.frmShowDetailsPerson_Load);
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -103,7 +88,6 @@
 
         private System.Windows.Forms.Label lblTitle;
         private ctrlPersonCard ctrlPersonCardMain;
-        private System.Windows.Forms.LinkLabel llEditPerson;
         private System.Windows.Forms.Button btnClose;
     }
 }

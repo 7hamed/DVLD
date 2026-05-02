@@ -8,7 +8,6 @@ namespace BusinessLogicLayer
 {
     public static class clsGlobal
     {
-        public static string PersonImagesFolderPath = @"C:\Users\hamed\source\repos\DVLD_Person_Images";
 
     }
 }

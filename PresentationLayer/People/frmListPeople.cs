@@ -23,11 +23,14 @@ namespace PresentationLayer.People
             InitializeComponent();
         }
 
-        private void _RefreshDataGridViewPoeple()
+        private void _RefreshPoepleData()
         {
-            _DataTablePeople = clsPerson.GetAllPeople();
+            string[] columnsName = { "PersonID", "NationalNo", "FirstName", "SecondName", "ThirdName", "LastName", "DateOfBirth", "GenderCaption", "CountryName", "Phone", "Email", "Address"};
+            
+            _DataTablePeople = clsPerson.GetAllPeople().DefaultView.ToTable(false, columnsName);
+            _DataTablePeople.Columns["GenderCaption"].ColumnName = "Gender";
 
-            //dgvPeople.DataSource = _DataTablePeople.DefaultView;
+            dgvPeople.DataSource = _DataTablePeople.DefaultView;
         }
 
         private void _FillFilterByComboBoxData()
@@ -47,8 +50,8 @@ namespace PresentationLayer.People
 
         private void frmListPeople_Load(object sender, EventArgs e)
         {
-            _RefreshDataGridViewPoeple();
-            dgvPeople.DataSource = _DataTablePeople.DefaultView; // this is just point to the view, just one time
+            _RefreshPoepleData();
+           // dgvPeople.DataSource = _DataTablePeople.DefaultView; // this is just point to the view, just one time
             
             _FillFilterByComboBoxData();
             cbFilter.SelectedIndex = (int)enFilterBy.None;
@@ -61,7 +64,7 @@ namespace PresentationLayer.People
             frmAddUpdatePerson form = new frmAddUpdatePerson(-1);
             form.ShowDialog();
 
-            _RefreshDataGridViewPoeple();
+            _RefreshPoepleData();
         }
 
         private void tsmEdit_Click(object sender, EventArgs e)
@@ -71,7 +74,7 @@ namespace PresentationLayer.People
                 frmAddUpdatePerson form = new frmAddUpdatePerson(personID);
                 form.ShowDialog();
 
-                _RefreshDataGridViewPoeple();
+                _RefreshPoepleData();
             }
             else
             {
@@ -87,7 +90,7 @@ namespace PresentationLayer.People
                 MessageBox.Show($"Person with [ {personID} ] ID, NOT Deleted.\nit has Data linked to it");
             }
 
-            _RefreshDataGridViewPoeple();
+            _RefreshPoepleData();
         }
 
         private void tsmAddNewPerson_Click(object sender, EventArgs e)
@@ -100,7 +103,7 @@ namespace PresentationLayer.People
             frmShowDetailsPerson form = new frmShowDetailsPerson((int)dgvPeople.CurrentRow.Cells[0].Value);
             form.ShowDialog();
 
-            _RefreshDataGridViewPoeple(); // no need to refresh, but if the system in paralel use, there is need to refresh any time...
+            _RefreshPoepleData(); // no need to refresh, but if the system in paralel use, there is need to refresh any time...
         }
 
 
@@ -109,7 +112,7 @@ namespace PresentationLayer.People
             txtFilter.Text = "";
             txtFilter.Visible = (cbFilter.SelectedIndex != (int)enFilterBy.None);
 
-            _RefreshDataGridViewPoeple();
+            _RefreshPoepleData();
         }
 
         private string _RowFilterString(string filteredData)
@@ -144,7 +147,7 @@ namespace PresentationLayer.People
                     return $"NationalityCountryID = {filteredData} ";
 
                 case (int)enFilterBy.Gender:
-                    return $"Gender = {filteredData} ";
+                    return $"Gender like '{filteredData}%' ";
 
                 case (int)enFilterBy.Phone:
                     return $"Phone like '%{filteredData}%' ";
@@ -170,6 +173,8 @@ namespace PresentationLayer.People
 
         private bool _isCharAllowToWrite(char c)
         {
+            if (c == '\'') return false;
+
             bool FiltersNotAllowDigits = (
                 cbFilter.SelectedIndex == (int)enFilterBy.FirstName ||
                 cbFilter.SelectedIndex == (int)enFilterBy.SecondName ||
@@ -203,6 +208,12 @@ namespace PresentationLayer.People
                 e.Handled = true;
             }
 
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            frmFindPerson form = new frmFindPerson();
+            form.ShowDialog();
         }
     }
 }

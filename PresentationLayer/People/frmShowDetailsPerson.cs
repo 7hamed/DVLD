@@ -23,16 +23,7 @@ namespace PresentationLayer.People
         private void frmShowDetailsPerson_Load(object sender, EventArgs e)
         {
             ctrlPersonCardMain.LoadPersonData(_PersonID);
-
-            llEditPerson.Visible = ctrlPersonCardMain.isPersonExist;
         }
 
-        private void llEditPerson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmAddUpdatePerson form = new frmAddUpdatePerson(_PersonID);
-            form.ShowDialog();
-
-            ctrlPersonCardMain.LoadPersonData(_PersonID);
-        }
     }
 }
