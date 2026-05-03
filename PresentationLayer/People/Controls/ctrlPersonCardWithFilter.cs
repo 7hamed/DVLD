@@ -13,10 +13,33 @@ namespace PresentationLayer.People.Controls
 {
     public partial class ctrlPersonCardWithFilter : UserControl
     {
+        public event Action<int> OnPersonSelected;
+        protected virtual void PersonSelected(int personID)
+        {
+            //Action<int> handler = OnPersonSelected;
+            //if (handler != null)
+            //{
+            //    handler(personID); 
+            //} // both code do same thing
+
+            OnPersonSelected?.Invoke(personID);
+        }
+
         private enum enFilterBy { PersonID = 0, NationalNo = 1}
 
-        private clsPerson _Person;
-        public clsPerson SelectedPersonInfo { get { return _Person; } }
+        public bool ShowAddPersonButton
+        {
+            get { return btnAddPerson.Visible; }
+            set { btnAddPerson.Visible = value; }
+        }
+
+        public bool FilterEnabled
+        {
+            get { return gbFilter.Enabled; }
+            set { gbFilter.Enabled = value; }
+        }
+
+        public clsPerson SelectedPersonInfo { get { return ctrlPersonCardMain.SelectedPersonInfo; } }
         public int PersonID { get; private set; }
 
 
@@ -39,24 +62,38 @@ namespace PresentationLayer.People.Controls
             txtFilter.Text = "";
         }
 
-        private void btnSearch_Click(object sender, EventArgs e)
+        private bool _FindPerson()
         {
             switch (cbFilterBy.SelectedIndex)
             {
                 case (int)enFilterBy.PersonID:
-                    if (int.TryParse(txtFilter.Text, out int personID))
+                    if (int.TryParse(txtFilter.Text.Trim(), out int personID))
                     {
-                        ctrlPersonCardMain.LoadPersonData(personID);
+                        return ctrlPersonCardMain.LoadPersonData(personID);
                     }
                     else
                     {
                         MessageBox.Show("Invalid Person ID. Please enter a valid numeric ID.", "ERROR");
+                        return false;
                     }
-                    break;
+
 
                 case (int)enFilterBy.NationalNo:
-                    ctrlPersonCardMain.LoadPersonData(txtFilter.Text.Trim());
-                    break;
+                    return ctrlPersonCardMain.LoadPersonData(txtFilter.Text.Trim());
+
+                default:
+                    return false;
+
+            }
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            bool isFound = _FindPerson();
+
+            if (isFound && FilterEnabled) // fire the event
+            {
+                PersonSelected(this.SelectedPersonInfo.ID);
             }
 
         }
@@ -68,13 +105,18 @@ namespace PresentationLayer.People.Controls
 
         private void btnAddPerson_Click(object sender, EventArgs e)
         {
+            PersonID = -1;
             frmAddUpdatePerson form = new frmAddUpdatePerson();
             form.DataBack += _SaveDataPersonID;
             form.ShowDialog();
 
-            cbFilterBy.SelectedIndex = (int)enFilterBy.PersonID;
-            txtFilter.Text = PersonID.ToString();
-            btnSearch.PerformClick();
+            if (PersonID != -1)
+            {
+                cbFilterBy.SelectedIndex = (int)enFilterBy.PersonID;
+                txtFilter.Text = PersonID.ToString();
+                btnSearch.PerformClick();
+            }
+
         }
 
 
@@ -89,10 +131,16 @@ namespace PresentationLayer.People.Controls
         }
         private void txtFilter_KeyPress(object sender, KeyPressEventArgs e)
         {
+            if (e.KeyChar == ((char)Keys.Enter))
+                btnSearch.PerformClick();
+
             if (!_isCharAllowToWrite(e.KeyChar))
             {
                 e.Handled = true;
             }
         }
+
+
+
     }
 }
