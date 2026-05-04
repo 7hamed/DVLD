@@ -57,6 +57,7 @@
             this.btnClose.TabIndex = 15;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // ctrlPersonCardMain
             // 
@@ -79,7 +80,6 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "frmShowDetailsPerson";
             this.Text = "Person Details";
-            this.Load += new System.EventHandler(this.frmShowDetailsPerson_Load);
             this.ResumeLayout(false);
 
         }

@@ -25,12 +25,21 @@ namespace PresentationLayer.People
 
         private void _RefreshPoepleData()
         {
-            string[] columnsName = { "PersonID", "NationalNo", "FirstName", "SecondName", "ThirdName", "LastName", "DateOfBirth", "GenderCaption", "CountryName", "Phone", "Email", "Address"};
-            
+            // store last filter status
+            int filterIndex = cbFilter.SelectedIndex;
+            string filterString = txtFilter.Text;
+
+            string[] columnsName = { "PersonID", "NationalNo", "FirstName", "SecondName", "ThirdName", "LastName", "DateOfBirth", "GenderCaption", "CountryName", "Phone", "Email"};
             _DataTablePeople = clsPerson.GetAllPeople().DefaultView.ToTable(false, columnsName);
-            _DataTablePeople.Columns["GenderCaption"].ColumnName = "Gender";
 
             dgvPeople.DataSource = _DataTablePeople.DefaultView;
+
+            // load last filter status
+            cbFilter.SelectedIndex = filterIndex;
+            txtFilter.Text = filterString;
+            _ApplyFilter();
+
+            lblRecordNumber.Text = dgvPeople.RowCount.ToString();
         }
 
         private void _FillFilterByComboBoxData()
@@ -48,15 +57,55 @@ namespace PresentationLayer.People
             cbFilter.Items.Add("Email");
         }
 
+        private void _ChangeHeadersDataGridView()
+        {
+            if (dgvPeople.RowCount > 0)
+            {
+                dgvPeople.Columns[0].HeaderText = "Person ID";
+                dgvPeople.Columns[0].Width = 100;
+
+                dgvPeople.Columns[1].HeaderText = "National No.";
+                dgvPeople.Columns[1].Width = 120;
+
+                dgvPeople.Columns[2].HeaderText = "First Name";
+                dgvPeople.Columns[2].Width = 120;
+
+                dgvPeople.Columns[3].HeaderText = "Second Name";
+                dgvPeople.Columns[3].Width = 140;
+
+                dgvPeople.Columns[4].HeaderText = "Third Name";
+                dgvPeople.Columns[4].Width = 120;
+
+                dgvPeople.Columns[5].HeaderText = "Last Name";
+                dgvPeople.Columns[5].Width = 120;
+
+                dgvPeople.Columns[6].HeaderText = "Date Of Birth";
+                dgvPeople.Columns[6].Width = 120;
+
+                dgvPeople.Columns[7].HeaderText = "Gender";
+                dgvPeople.Columns[7].Width = 80;
+
+                dgvPeople.Columns[8].HeaderText = "Nationality";
+                dgvPeople.Columns[8].Width = 120;
+
+                dgvPeople.Columns[9].HeaderText = "Phone";
+                dgvPeople.Columns[9].Width = 120;
+
+                dgvPeople.Columns[10].HeaderText = "Email";
+                dgvPeople.Columns[10].Width = 170;
+
+
+            }
+        }
         private void frmListPeople_Load(object sender, EventArgs e)
         {
             _RefreshPoepleData();
-           // dgvPeople.DataSource = _DataTablePeople.DefaultView; // this is just point to the view, just one time
-            
+
             _FillFilterByComboBoxData();
             cbFilter.SelectedIndex = (int)enFilterBy.None;
-
             txtFilter.Visible = (cbFilter.SelectedIndex != (int)enFilterBy.None);
+
+            _ChangeHeadersDataGridView();
         }
 
         private void btnAddPerson_Click(object sender, EventArgs e)
@@ -117,7 +166,7 @@ namespace PresentationLayer.People
 
         private string _RowFilterString(string filteredData)
         {
-            if (filteredData == "")
+            if (filteredData.Trim() == "")
                 return "";
 
             switch (cbFilter.SelectedIndex)
@@ -129,31 +178,31 @@ namespace PresentationLayer.People
                     return $"PersonID = {filteredData} ";
 
                 case (int)enFilterBy.NationalNo:
-                    return $"NationalNo like '%{filteredData}%' ";
+                    return $"NationalNo like '{filteredData}%' ";
 
                 case (int)enFilterBy.FirstName:
-                    return $"FirstName like '%{filteredData}%' ";
+                    return $"FirstName like '{filteredData}%' ";
 
                 case (int)enFilterBy.SecondName:
-                    return $"SecondName like '%{filteredData}%' ";
+                    return $"SecondName like '{filteredData}%' ";
 
                 case (int)enFilterBy.ThirdName:
-                    return $"ThirdName like '%{filteredData}%' ";
+                    return $"ThirdName like '{filteredData}%' ";
 
                 case (int)enFilterBy.LastName:
-                    return $"LastName like '%{filteredData}%' ";
+                    return $"LastName like '{filteredData}%' ";
 
                 case (int)enFilterBy.Nationality:
-                    return $"NationalityCountryID = {filteredData} ";
+                    return $"CountryName like '{filteredData}%' ";
 
                 case (int)enFilterBy.Gender:
-                    return $"Gender like '{filteredData}%' ";
+                    return $"GenderCaption like '{filteredData}%' ";
 
                 case (int)enFilterBy.Phone:
-                    return $"Phone like '%{filteredData}%' ";
+                    return $"Phone like '{filteredData}%' ";
 
                 case (int)enFilterBy.Email:
-                    return $"Email like '%{filteredData}%' ";
+                    return $"Email like '{filteredData}%' ";
 
                 default:
                     return "";
@@ -161,13 +210,16 @@ namespace PresentationLayer.People
 
         }
 
+        private void _ApplyFilter()
+        {
+            _DataTablePeople.DefaultView.RowFilter = _RowFilterString(txtFilter.Text);
+
+            lblRecordNumber.Text = dgvPeople.RowCount.ToString();
+        }
+
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
-            DataView dv = _DataTablePeople.DefaultView;
-
-            dv.RowFilter = _RowFilterString(txtFilter.Text);
-
-            dgvPeople.DataSource = dv;
+            _ApplyFilter();
         }
 
 

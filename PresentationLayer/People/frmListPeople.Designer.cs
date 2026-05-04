@@ -44,6 +44,8 @@
             this.btnSearch = new System.Windows.Forms.Button();
             this.pbPersonImage = new System.Windows.Forms.PictureBox();
             this.btnAddPerson = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblRecordNumber = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPeople)).BeginInit();
             this.cmsListPeople.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonImage)).BeginInit();
@@ -63,7 +65,7 @@
             this.dgvPeople.ReadOnly = true;
             this.dgvPeople.RowHeadersWidth = 51;
             this.dgvPeople.RowTemplate.Height = 24;
-            this.dgvPeople.Size = new System.Drawing.Size(1101, 378);
+            this.dgvPeople.Size = new System.Drawing.Size(1385, 348);
             this.dgvPeople.TabIndex = 0;
             // 
             // cmsListPeople
@@ -121,14 +123,14 @@
             // 
             // lblTitle
             // 
-            this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblTitle.Location = new System.Drawing.Point(469, 156);
+            this.lblTitle.Location = new System.Drawing.Point(16, 156);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(203, 29);
+            this.lblTitle.Size = new System.Drawing.Size(1381, 41);
             this.lblTitle.TabIndex = 3;
             this.lblTitle.Text = "Manage People";
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // cbFilter
             // 
@@ -168,7 +170,7 @@
             this.btnSearch.BackgroundImage = global::PresentationLayer.Properties.Resources.SearchPerson;
             this.btnSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSearch.Location = new System.Drawing.Point(1007, 221);
+            this.btnSearch.Location = new System.Drawing.Point(1291, 221);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(50, 50);
             this.btnSearch.TabIndex = 7;
@@ -177,11 +179,10 @@
             // 
             // pbPersonImage
             // 
-            this.pbPersonImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pbPersonImage.Location = new System.Drawing.Point(494, 12);
+            this.pbPersonImage.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.pbPersonImage.Location = new System.Drawing.Point(635, 12);
             this.pbPersonImage.Name = "pbPersonImage";
-            this.pbPersonImage.Size = new System.Drawing.Size(143, 126);
+            this.pbPersonImage.Size = new System.Drawing.Size(140, 126);
             this.pbPersonImage.TabIndex = 2;
             this.pbPersonImage.TabStop = false;
             // 
@@ -191,18 +192,40 @@
             this.btnAddPerson.BackgroundImage = global::PresentationLayer.Properties.Resources.AddPerson;
             this.btnAddPerson.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnAddPerson.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddPerson.Location = new System.Drawing.Point(1063, 221);
+            this.btnAddPerson.Location = new System.Drawing.Point(1347, 221);
             this.btnAddPerson.Name = "btnAddPerson";
             this.btnAddPerson.Size = new System.Drawing.Size(50, 50);
             this.btnAddPerson.TabIndex = 1;
             this.btnAddPerson.UseVisualStyleBackColor = true;
             this.btnAddPerson.Click += new System.EventHandler(this.btnAddPerson_Click);
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(12, 638);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(87, 20);
+            this.label1.TabIndex = 8;
+            this.label1.Text = "Records : ";
+            // 
+            // lblRecordNumber
+            // 
+            this.lblRecordNumber.AutoSize = true;
+            this.lblRecordNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRecordNumber.Location = new System.Drawing.Point(95, 638);
+            this.lblRecordNumber.Name = "lblRecordNumber";
+            this.lblRecordNumber.Size = new System.Drawing.Size(19, 20);
+            this.lblRecordNumber.TabIndex = 9;
+            this.lblRecordNumber.Text = "?";
+            // 
             // frmListPeople
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1125, 667);
+            this.ClientSize = new System.Drawing.Size(1409, 667);
+            this.Controls.Add(this.lblRecordNumber);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.btnSearch);
             this.Controls.Add(this.txtFilter);
             this.Controls.Add(this.lblFilterBy);
@@ -211,6 +234,7 @@
             this.Controls.Add(this.pbPersonImage);
             this.Controls.Add(this.btnAddPerson);
             this.Controls.Add(this.dgvPeople);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "frmListPeople";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmListPeople";
@@ -240,5 +264,7 @@
         private System.Windows.Forms.ToolStripMenuItem tsmSendEmail;
         private System.Windows.Forms.ToolStripMenuItem tsmPhoneCall;
         private System.Windows.Forms.Button btnSearch;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lblRecordNumber;
     }
 }

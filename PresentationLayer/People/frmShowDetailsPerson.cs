@@ -16,14 +16,18 @@ namespace PresentationLayer.People
         public frmShowDetailsPerson(int id)
         {
             InitializeComponent();
-
-            _PersonID = id;
+            ctrlPersonCardMain.LoadPersonData(id);
         }
 
-        private void frmShowDetailsPerson_Load(object sender, EventArgs e)
+        public frmShowDetailsPerson(string nationalNo)
         {
-            ctrlPersonCardMain.LoadPersonData(_PersonID);
+            InitializeComponent();
+            ctrlPersonCardMain.LoadPersonData(nationalNo);
         }
 
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
