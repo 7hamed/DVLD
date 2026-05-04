@@ -44,6 +44,7 @@
     <Compile Include="clsCountryDA.cs" />
     <Compile Include="clsPersonDA.cs" />
     <Compile Include="clsDataAccessSettings.cs" />
+    <Compile Include="clsUserDA.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
