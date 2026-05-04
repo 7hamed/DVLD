@@ -24,6 +24,7 @@ namespace PresentationLayer.People
         {
             InitializeComponent();
 
+            _FillNotExistData();
         }
 
         private void _FillPersonData()
@@ -48,6 +49,8 @@ namespace PresentationLayer.People
             }
             else
                 pbImage.ImageLocation = _Person.ImagePath;
+
+            llEditPersonInfo.Enabled = true;
         }
 
         private void _FillNotExistData()
@@ -66,11 +69,13 @@ namespace PresentationLayer.People
             lblEmail.Text = NotFound;
 
             pbImage.Image = Resources.NotFoundPersonImage;
+
+            llEditPersonInfo.Enabled = false;
         }
 
         private void ctrlPersonCard_Load(object sender, EventArgs e)
         {
-            _FillNotExistData();
+            //_FillNotExistData();
         }
 
         public bool LoadPersonData(int id)

@@ -12,7 +12,6 @@ namespace PresentationLayer.People
 {
     public partial class frmShowDetailsPerson : Form
     {
-        private int _PersonID;
         public frmShowDetailsPerson(int id)
         {
             InitializeComponent();

@@ -39,6 +39,7 @@
             // 
             // msMainScreen
             // 
+            this.msMainScreen.BackColor = System.Drawing.Color.OldLace;
             this.msMainScreen.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.msMainScreen.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsmiApplications,
@@ -48,39 +49,49 @@
             this.tsmiAccountSettings});
             this.msMainScreen.Location = new System.Drawing.Point(0, 0);
             this.msMainScreen.Name = "msMainScreen";
-            this.msMainScreen.Size = new System.Drawing.Size(1077, 30);
+            this.msMainScreen.Size = new System.Drawing.Size(1077, 72);
             this.msMainScreen.TabIndex = 0;
             this.msMainScreen.Text = "menuStrip1";
             // 
             // tsmiApplications
             // 
+            this.tsmiApplications.Image = global::PresentationLayer.Properties.Resources.Applications_64;
+            this.tsmiApplications.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiApplications.Name = "tsmiApplications";
-            this.tsmiApplications.Size = new System.Drawing.Size(106, 26);
+            this.tsmiApplications.Size = new System.Drawing.Size(170, 68);
             this.tsmiApplications.Text = "Applications";
             // 
             // tsmiPeople
             // 
+            this.tsmiPeople.Image = global::PresentationLayer.Properties.Resources.People_64;
+            this.tsmiPeople.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiPeople.Name = "tsmiPeople";
-            this.tsmiPeople.Size = new System.Drawing.Size(68, 26);
+            this.tsmiPeople.Size = new System.Drawing.Size(132, 68);
             this.tsmiPeople.Text = "People";
             this.tsmiPeople.Click += new System.EventHandler(this.tsmiPeople_Click);
             // 
             // tsmiDrivers
             // 
+            this.tsmiDrivers.Image = global::PresentationLayer.Properties.Resources.Drivers_64;
+            this.tsmiDrivers.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiDrivers.Name = "tsmiDrivers";
-            this.tsmiDrivers.Size = new System.Drawing.Size(69, 26);
+            this.tsmiDrivers.Size = new System.Drawing.Size(133, 68);
             this.tsmiDrivers.Text = "Drivers";
             // 
             // tsmiUsers
             // 
+            this.tsmiUsers.Image = global::PresentationLayer.Properties.Resources.Users_2_64;
+            this.tsmiUsers.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiUsers.Name = "tsmiUsers";
-            this.tsmiUsers.Size = new System.Drawing.Size(58, 26);
+            this.tsmiUsers.Size = new System.Drawing.Size(122, 68);
             this.tsmiUsers.Text = "Users";
             // 
             // tsmiAccountSettings
             // 
+            this.tsmiAccountSettings.Image = global::PresentationLayer.Properties.Resources.account_settings_64;
+            this.tsmiAccountSettings.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiAccountSettings.Name = "tsmiAccountSettings";
-            this.tsmiAccountSettings.Size = new System.Drawing.Size(134, 26);
+            this.tsmiAccountSettings.Size = new System.Drawing.Size(198, 68);
             this.tsmiAccountSettings.Text = "Account Settings";
             // 
             // frmMainScreen

@@ -37,7 +37,8 @@ namespace PresentationLayer.People
             // load last filter status
             cbFilter.SelectedIndex = filterIndex;
             txtFilter.Text = filterString;
-            _ApplyFilter();
+            if(filterIndex != (int)enFilterBy.None) 
+                _ApplyFilter();
 
             lblRecordNumber.Text = dgvPeople.RowCount.ToString();
         }
