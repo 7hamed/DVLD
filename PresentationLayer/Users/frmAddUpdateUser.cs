@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -82,7 +83,6 @@ namespace PresentationLayer.Users
             chbActive.Checked = true;
             ctrlPersonCardWithFilterMain.ShowAddPersonButton = true;
 
-            _ChangeButtonStyle();
         }
 
         private void _FillUserData()
@@ -95,7 +95,6 @@ namespace PresentationLayer.Users
             }
 
             ctrlPersonCardWithFilterMain.LoadPersonData(_user.PersonInfo.ID);
-            ctrlPersonCardMain.LoadPersonData(_user.PersonInfo.ID);
 
             txtUserID.Text = _user.ID.ToString();
             txtUserName.Text = _user.UserName;
@@ -162,7 +161,7 @@ namespace PresentationLayer.Users
                 return;
             }
 
-            _user.PersonInfo = ctrlPersonCardMain.SelectedPersonInfo;
+            _user.PersonInfo = ctrlPersonCardWithFilterMain.SelectedPersonInfo;
             _user.UserName = txtUserName.Text;
             _user.Password = txtPassword.Text; // validate if the txtConfirmPasswo == txtPassword
             _user.isActive = chbActive.Checked;
@@ -195,22 +194,68 @@ namespace PresentationLayer.Users
 
         private void tabcontrolAddUpdateUser_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _ChangeButtonStyle();
-            
-            if (_mode == enMode.UpdateUser)
-            {
-                if (tabcontrolAddUpdateUser.SelectedTab == tabpagePerson)
-                    ctrlPersonCardWithFilterMain.LoadPersonData(0);
-                
-                else if (tabcontrolAddUpdateUser.SelectedTab == tabpageUser)
-                    ctrlPersonCardMain.LoadPersonData(0);
-            }
-            
+            _ChangeButtonStyle();            
         }
 
-        private void ctrlPersonCardWithFilterMain_OnPersonSelected(int obj)
+        private void _ValidatingEmptyTextBox(object sender, CancelEventArgs e)
         {
-            ctrlPersonCardMain.LoadPersonData(ctrlPersonCardWithFilterMain.SelectedPersonInfo.ID);
+            TextBox txt = (TextBox)sender;
+
+            if (string.IsNullOrWhiteSpace(txt.Text))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txt, "This field is required !");
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txt, "");
+            }
+        }
+
+        private void txtUserName_Validating(object sender, CancelEventArgs e)
+        {
+             TextBox txt = (TextBox)sender;
+
+            if (string.IsNullOrWhiteSpace(txt.Text))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txt, "This field is required !");
+            }
+            else if ((txt.Text.Trim() != _user.UserName) && clsUser.Exists(txt.Text.Trim()))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txt, "this UserName is already exists !");
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txt, "");
+            }
+
+        }
+
+        private void txtPassword_Validating(object sender, CancelEventArgs e)
+        {
+            _ValidatingEmptyTextBox(sender, e);
+        }
+
+        private void txtConfirmPassword_Validating(object sender, CancelEventArgs e)
+        {
+            _ValidatingEmptyTextBox(sender, e);
+
+            TextBox txt = (TextBox)sender;
+            if (txtConfirmPassword.Text.Trim() != txtPassword.Text.Trim())
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txt, "Password must be Same.");
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txt, "");
+            }
+
         }
     }
 }

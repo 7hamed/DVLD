@@ -28,9 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pbUserTitleImage = new System.Windows.Forms.PictureBox();
+            this.components = new System.ComponentModel.Container();
             this.dgvUsers = new System.Windows.Forms.DataGridView();
-            this.btnAddNewUser = new System.Windows.Forms.Button();
             this.lblRecordNumber = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
@@ -38,20 +37,20 @@
             this.lblFilterBy = new System.Windows.Forms.Label();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.cbIsActiveFilter = new System.Windows.Forms.ComboBox();
-            ((System.ComponentModel.ISupportInitialize)(this.pbUserTitleImage)).BeginInit();
+            this.btnAddNewUser = new System.Windows.Forms.Button();
+            this.pbUserTitleImage = new System.Windows.Forms.PictureBox();
+            this.cmsUser = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.tsmShowDetails = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmAddNewUser = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmEdit = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmDelete = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmChangePassword = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmSendMail = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmPhoneCall = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUserTitleImage)).BeginInit();
+            this.cmsUser.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // pbUserTitleImage
-            // 
-            this.pbUserTitleImage.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.pbUserTitleImage.BackgroundImage = global::PresentationLayer.Properties.Resources.Users_2_64;
-            this.pbUserTitleImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pbUserTitleImage.Location = new System.Drawing.Point(411, 28);
-            this.pbUserTitleImage.Name = "pbUserTitleImage";
-            this.pbUserTitleImage.Size = new System.Drawing.Size(162, 141);
-            this.pbUserTitleImage.TabIndex = 4;
-            this.pbUserTitleImage.TabStop = false;
             // 
             // dgvUsers
             // 
@@ -62,6 +61,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvUsers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvUsers.ContextMenuStrip = this.cmsUser;
             this.dgvUsers.Location = new System.Drawing.Point(17, 285);
             this.dgvUsers.Name = "dgvUsers";
             this.dgvUsers.ReadOnly = true;
@@ -69,17 +69,6 @@
             this.dgvUsers.RowTemplate.Height = 24;
             this.dgvUsers.Size = new System.Drawing.Size(954, 358);
             this.dgvUsers.TabIndex = 6;
-            // 
-            // btnAddNewUser
-            // 
-            this.btnAddNewUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddNewUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddNewUser.Location = new System.Drawing.Point(925, 236);
-            this.btnAddNewUser.Name = "btnAddNewUser";
-            this.btnAddNewUser.Size = new System.Drawing.Size(46, 43);
-            this.btnAddNewUser.TabIndex = 7;
-            this.btnAddNewUser.Text = "AddUser";
-            this.btnAddNewUser.UseVisualStyleBackColor = true;
             // 
             // lblRecordNumber
             // 
@@ -163,6 +152,89 @@
             this.cbIsActiveFilter.TabIndex = 15;
             this.cbIsActiveFilter.SelectedIndexChanged += new System.EventHandler(this.cbIsActiveFilter_SelectedIndexChanged);
             // 
+            // btnAddNewUser
+            // 
+            this.btnAddNewUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnAddNewUser.BackgroundImage = global::PresentationLayer.Properties.Resources.Add_New_User_32;
+            this.btnAddNewUser.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnAddNewUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddNewUser.Location = new System.Drawing.Point(925, 236);
+            this.btnAddNewUser.Name = "btnAddNewUser";
+            this.btnAddNewUser.Size = new System.Drawing.Size(46, 43);
+            this.btnAddNewUser.TabIndex = 7;
+            this.btnAddNewUser.UseVisualStyleBackColor = true;
+            this.btnAddNewUser.Click += new System.EventHandler(this.btnAddNewUser_Click);
+            // 
+            // pbUserTitleImage
+            // 
+            this.pbUserTitleImage.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.pbUserTitleImage.BackgroundImage = global::PresentationLayer.Properties.Resources.Users_2_64;
+            this.pbUserTitleImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pbUserTitleImage.Location = new System.Drawing.Point(411, 28);
+            this.pbUserTitleImage.Name = "pbUserTitleImage";
+            this.pbUserTitleImage.Size = new System.Drawing.Size(162, 141);
+            this.pbUserTitleImage.TabIndex = 4;
+            this.pbUserTitleImage.TabStop = false;
+            // 
+            // cmsUser
+            // 
+            this.cmsUser.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.cmsUser.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmShowDetails,
+            this.tsmAddNewUser,
+            this.tsmEdit,
+            this.tsmDelete,
+            this.tsmChangePassword,
+            this.tsmSendMail,
+            this.tsmPhoneCall});
+            this.cmsUser.Name = "contextMenuStrip1";
+            this.cmsUser.Size = new System.Drawing.Size(211, 200);
+            // 
+            // tsmShowDetails
+            // 
+            this.tsmShowDetails.Name = "tsmShowDetails";
+            this.tsmShowDetails.Size = new System.Drawing.Size(210, 24);
+            this.tsmShowDetails.Text = "Show Details";
+            // 
+            // tsmAddNewUser
+            // 
+            this.tsmAddNewUser.Name = "tsmAddNewUser";
+            this.tsmAddNewUser.Size = new System.Drawing.Size(210, 24);
+            this.tsmAddNewUser.Text = "Add New User";
+            this.tsmAddNewUser.Click += new System.EventHandler(this.tsmAddNewUser_Click);
+            // 
+            // tsmEdit
+            // 
+            this.tsmEdit.Name = "tsmEdit";
+            this.tsmEdit.Size = new System.Drawing.Size(210, 24);
+            this.tsmEdit.Text = "Edit";
+            this.tsmEdit.Click += new System.EventHandler(this.tsmEdit_Click);
+            // 
+            // tsmDelete
+            // 
+            this.tsmDelete.Name = "tsmDelete";
+            this.tsmDelete.Size = new System.Drawing.Size(210, 24);
+            this.tsmDelete.Text = "Delete";
+            this.tsmDelete.Click += new System.EventHandler(this.tsmDelete_Click);
+            // 
+            // tsmChangePassword
+            // 
+            this.tsmChangePassword.Name = "tsmChangePassword";
+            this.tsmChangePassword.Size = new System.Drawing.Size(210, 24);
+            this.tsmChangePassword.Text = "Change Password";
+            // 
+            // tsmSendMail
+            // 
+            this.tsmSendMail.Name = "tsmSendMail";
+            this.tsmSendMail.Size = new System.Drawing.Size(210, 24);
+            this.tsmSendMail.Text = "Send Mail";
+            // 
+            // tsmPhoneCall
+            // 
+            this.tsmPhoneCall.Name = "tsmPhoneCall";
+            this.tsmPhoneCall.Size = new System.Drawing.Size(210, 24);
+            this.tsmPhoneCall.Text = "Phone Call";
+            // 
             // frmListUser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -183,8 +255,9 @@
             this.Name = "frmListUser";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Load += new System.EventHandler(this.frmListUser_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.pbUserTitleImage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUserTitleImage)).EndInit();
+            this.cmsUser.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -201,5 +274,13 @@
         private System.Windows.Forms.Label lblFilterBy;
         private System.Windows.Forms.ComboBox cbFilter;
         private System.Windows.Forms.ComboBox cbIsActiveFilter;
+        private System.Windows.Forms.ContextMenuStrip cmsUser;
+        private System.Windows.Forms.ToolStripMenuItem tsmShowDetails;
+        private System.Windows.Forms.ToolStripMenuItem tsmAddNewUser;
+        private System.Windows.Forms.ToolStripMenuItem tsmEdit;
+        private System.Windows.Forms.ToolStripMenuItem tsmDelete;
+        private System.Windows.Forms.ToolStripMenuItem tsmChangePassword;
+        private System.Windows.Forms.ToolStripMenuItem tsmSendMail;
+        private System.Windows.Forms.ToolStripMenuItem tsmPhoneCall;
     }
 }

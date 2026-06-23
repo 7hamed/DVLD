@@ -154,5 +154,43 @@ namespace PresentationLayer.Users
         {
             _ApplyFilter();
         }
+
+        private void btnAddNewUser_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateUser frm = new frmAddUpdateUser();
+            frm.ShowDialog();
+
+            _RefreshUsersData();
+        }
+
+        private void tsmAddNewUser_Click(object sender, EventArgs e)
+        {
+            btnAddNewUser.PerformClick();
+        }
+
+        private void tsmEdit_Click(object sender, EventArgs e)
+        {
+            if (int.TryParse(dgvUsers.CurrentRow.Cells[0].Value.ToString(), out int userID))
+            {
+                frmAddUpdateUser form = new frmAddUpdateUser(userID);
+                form.ShowDialog();
+
+                _RefreshUsersData();
+            }
+            else
+            {
+                MessageBox.Show("there is problem happen, maybe in database");
+            }       
+        }
+
+        private void tsmDelete_Click(object sender, EventArgs e)
+        {
+            if (int.TryParse(dgvUsers.CurrentRow.Cells[0].Value.ToString(), out int userID))
+            {
+                clsUser.Delete(userID);
+            }
+
+            _RefreshUsersData();
+        }
     }
 }

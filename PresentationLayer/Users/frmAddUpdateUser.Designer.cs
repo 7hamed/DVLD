@@ -28,10 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.lblTitle = new System.Windows.Forms.Label();
             this.tabcontrolAddUpdateUser = new System.Windows.Forms.TabControl();
             this.tabpagePerson = new System.Windows.Forms.TabPage();
             this.tabpageUser = new System.Windows.Forms.TabPage();
+            this.chbActive = new System.Windows.Forms.CheckBox();
             this.lblThirdName = new System.Windows.Forms.Label();
             this.lblNationalNo = new System.Windows.Forms.Label();
             this.lblSecondName = new System.Windows.Forms.Label();
@@ -43,11 +45,11 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.ctrlPersonCardWithFilterMain = new PresentationLayer.People.Controls.ctrlPersonCardWithFilter();
-            this.ctrlPersonCardMain = new PresentationLayer.People.ctrlPersonCard();
-            this.chbActive = new System.Windows.Forms.CheckBox();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.tabcontrolAddUpdateUser.SuspendLayout();
             this.tabpagePerson.SuspendLayout();
             this.tabpageUser.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitle
@@ -90,7 +92,6 @@
             // tabpageUser
             // 
             this.tabpageUser.Controls.Add(this.chbActive);
-            this.tabpageUser.Controls.Add(this.ctrlPersonCardMain);
             this.tabpageUser.Controls.Add(this.lblThirdName);
             this.tabpageUser.Controls.Add(this.lblNationalNo);
             this.tabpageUser.Controls.Add(this.lblSecondName);
@@ -108,11 +109,22 @@
             this.tabpageUser.Text = "User";
             this.tabpageUser.UseVisualStyleBackColor = true;
             // 
+            // chbActive
+            // 
+            this.chbActive.AutoSize = true;
+            this.chbActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.chbActive.Location = new System.Drawing.Point(196, 204);
+            this.chbActive.Name = "chbActive";
+            this.chbActive.Size = new System.Drawing.Size(95, 24);
+            this.chbActive.TabIndex = 3;
+            this.chbActive.Text = "is Active";
+            this.chbActive.UseVisualStyleBackColor = true;
+            // 
             // lblThirdName
             // 
             this.lblThirdName.AutoSize = true;
             this.lblThirdName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblThirdName.Location = new System.Drawing.Point(390, 91);
+            this.lblThirdName.Location = new System.Drawing.Point(32, 161);
             this.lblThirdName.Name = "lblThirdName";
             this.lblThirdName.Size = new System.Drawing.Size(147, 20);
             this.lblThirdName.TabIndex = 28;
@@ -122,7 +134,7 @@
             // 
             this.lblNationalNo.AutoSize = true;
             this.lblNationalNo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNationalNo.Location = new System.Drawing.Point(68, 50);
+            this.lblNationalNo.Location = new System.Drawing.Point(106, 38);
             this.lblNationalNo.Name = "lblNationalNo";
             this.lblNationalNo.Size = new System.Drawing.Size(67, 20);
             this.lblNationalNo.TabIndex = 25;
@@ -132,7 +144,7 @@
             // 
             this.lblSecondName.AutoSize = true;
             this.lblSecondName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSecondName.Location = new System.Drawing.Point(454, 50);
+            this.lblSecondName.Location = new System.Drawing.Point(96, 120);
             this.lblSecondName.Name = "lblSecondName";
             this.lblSecondName.Size = new System.Drawing.Size(83, 20);
             this.lblSecondName.TabIndex = 27;
@@ -142,16 +154,17 @@
             // 
             this.txtConfirmPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtConfirmPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtConfirmPassword.Location = new System.Drawing.Point(554, 89);
+            this.txtConfirmPassword.Location = new System.Drawing.Point(196, 159);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
             this.txtConfirmPassword.Size = new System.Drawing.Size(200, 26);
-            this.txtConfirmPassword.TabIndex = 24;
+            this.txtConfirmPassword.TabIndex = 2;
+            this.txtConfirmPassword.Validating += new System.ComponentModel.CancelEventHandler(this.txtConfirmPassword_Validating);
             // 
             // lblFirstName
             // 
             this.lblFirstName.AutoSize = true;
             this.lblFirstName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFirstName.Location = new System.Drawing.Point(41, 89);
+            this.lblFirstName.Location = new System.Drawing.Point(79, 77);
             this.lblFirstName.Name = "lblFirstName";
             this.lblFirstName.Size = new System.Drawing.Size(94, 20);
             this.lblFirstName.TabIndex = 26;
@@ -161,25 +174,27 @@
             // 
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPassword.Location = new System.Drawing.Point(554, 50);
+            this.txtPassword.Location = new System.Drawing.Point(196, 120);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(200, 26);
-            this.txtPassword.TabIndex = 23;
+            this.txtPassword.TabIndex = 1;
+            this.txtPassword.Validating += new System.ComponentModel.CancelEventHandler(this.txtPassword_Validating);
             // 
             // txtUserName
             // 
             this.txtUserName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUserName.Location = new System.Drawing.Point(158, 89);
+            this.txtUserName.Location = new System.Drawing.Point(196, 77);
             this.txtUserName.Name = "txtUserName";
             this.txtUserName.Size = new System.Drawing.Size(200, 26);
-            this.txtUserName.TabIndex = 22;
+            this.txtUserName.TabIndex = 0;
+            this.txtUserName.Validating += new System.ComponentModel.CancelEventHandler(this.txtUserName_Validating);
             // 
             // txtUserID
             // 
             this.txtUserID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtUserID.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUserID.Location = new System.Drawing.Point(158, 50);
+            this.txtUserID.Location = new System.Drawing.Point(196, 38);
             this.txtUserID.Name = "txtUserID";
             this.txtUserID.ReadOnly = true;
             this.txtUserID.Size = new System.Drawing.Size(200, 26);
@@ -196,7 +211,7 @@
             this.btnCancel.Location = new System.Drawing.Point(742, 635);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(90, 36);
-            this.btnCancel.TabIndex = 19;
+            this.btnCancel.TabIndex = 4;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
@@ -210,7 +225,7 @@
             this.btnSave.Location = new System.Drawing.Point(838, 635);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(90, 36);
-            this.btnSave.TabIndex = 20;
+            this.btnSave.TabIndex = 5;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -223,25 +238,10 @@
             this.ctrlPersonCardWithFilterMain.ShowAddPersonButton = false;
             this.ctrlPersonCardWithFilterMain.Size = new System.Drawing.Size(852, 446);
             this.ctrlPersonCardWithFilterMain.TabIndex = 0;
-            this.ctrlPersonCardWithFilterMain.OnPersonSelected += new System.Action<int>(this.ctrlPersonCardWithFilterMain_OnPersonSelected);
             // 
-            // ctrlPersonCardMain
+            // errorProvider1
             // 
-            this.ctrlPersonCardMain.Location = new System.Drawing.Point(38, 137);
-            this.ctrlPersonCardMain.Name = "ctrlPersonCardMain";
-            this.ctrlPersonCardMain.Size = new System.Drawing.Size(840, 331);
-            this.ctrlPersonCardMain.TabIndex = 29;
-            // 
-            // chbActive
-            // 
-            this.chbActive.AutoSize = true;
-            this.chbActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.chbActive.Location = new System.Drawing.Point(781, 70);
-            this.chbActive.Name = "chbActive";
-            this.chbActive.Size = new System.Drawing.Size(95, 24);
-            this.chbActive.TabIndex = 30;
-            this.chbActive.Text = "is Active";
-            this.chbActive.UseVisualStyleBackColor = true;
+            this.errorProvider1.ContainerControl = this;
             // 
             // frmAddUpdateUser
             // 
@@ -263,6 +263,7 @@
             this.tabpagePerson.ResumeLayout(false);
             this.tabpageUser.ResumeLayout(false);
             this.tabpageUser.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -276,7 +277,6 @@
         private System.Windows.Forms.TabPage tabpageUser;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnSave;
-        private People.ctrlPersonCard ctrlPersonCardMain;
         private System.Windows.Forms.Label lblThirdName;
         private System.Windows.Forms.Label lblNationalNo;
         private System.Windows.Forms.Label lblSecondName;
@@ -286,5 +286,6 @@
         private System.Windows.Forms.TextBox txtUserName;
         private System.Windows.Forms.TextBox txtUserID;
         private System.Windows.Forms.CheckBox chbActive;
+        private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }

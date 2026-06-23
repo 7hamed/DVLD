@@ -40,6 +40,8 @@ namespace PresentationLayer.People.Controls
         }
 
         public clsPerson SelectedPersonInfo { get { return ctrlPersonCardMain.SelectedPersonInfo; } }
+        
+        private int _personID;
         public int PersonID { get { return ctrlPersonCardMain.SelectedPersonInfo.ID; } }
         public bool isPersonExist { get { return ctrlPersonCardMain.isPersonExist; } }
 
@@ -98,21 +100,23 @@ namespace PresentationLayer.People.Controls
 
         }
 
-        private void _GetDataPersonID(int id)
+        private void _GetDataPersonID(int personID)
         {
-            txtFilter.Text = id.ToString().Trim();
+            _personID = personID;
         }
 
         private void btnAddPerson_Click(object sender, EventArgs e)
         {
+            _personID = -1;
+
             frmAddUpdatePerson form = new frmAddUpdatePerson();
             form.DataBack += _GetDataPersonID;
             form.ShowDialog();
 
-            if (txtFilter.Text != "")
+            if (_personID != -1)
             {
                 cbFilterBy.SelectedIndex = (int)enFilterBy.PersonID;
-                txtFilter.Text = PersonID.ToString();
+                txtFilter.Text = _personID.ToString();
                 btnSearch.PerformClick();
             }
 

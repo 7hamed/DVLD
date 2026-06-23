@@ -333,7 +333,7 @@ where PersonID = @personID;";
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"select result = 1 Users where UserName = @userName";
+            string query = @"select result = 1 from Users where UserName = @userName";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@userName", userName);
