@@ -131,6 +131,7 @@
             this.lblTitle.TabIndex = 3;
             this.lblTitle.Text = "Manage People";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTitle.Click += new System.EventHandler(this.lblTitle_Click);
             // 
             // cbFilter
             // 
@@ -207,6 +208,7 @@
             this.pbPersonImage.Size = new System.Drawing.Size(162, 141);
             this.pbPersonImage.TabIndex = 2;
             this.pbPersonImage.TabStop = false;
+            this.pbPersonImage.Click += new System.EventHandler(this.pbPersonImage_Click);
             // 
             // btnAddPerson
             // 

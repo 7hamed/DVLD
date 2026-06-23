@@ -45,6 +45,7 @@
             this.lblFirstName = new System.Windows.Forms.Label();
             this.lblNationalNo = new System.Windows.Forms.Label();
             this.rbFemale = new System.Windows.Forms.RadioButton();
+            this.rbMale = new System.Windows.Forms.RadioButton();
             this.dtpDateOfBirth = new System.Windows.Forms.DateTimePicker();
             this.gbContactInfo = new System.Windows.Forms.GroupBox();
             this.txtAddress = new System.Windows.Forms.TextBox();
@@ -63,7 +64,6 @@
             this.errpAddUpdatePerson = new System.Windows.Forms.ErrorProvider(this.components);
             this.btnSetImage = new System.Windows.Forms.Button();
             this.pbImage = new System.Windows.Forms.PictureBox();
-            this.rbMale = new System.Windows.Forms.RadioButton();
             this.gbPersonalInfo.SuspendLayout();
             this.gbContactInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errpAddUpdatePerson)).BeginInit();
@@ -251,6 +251,21 @@
             this.rbFemale.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.rbFemale.UseVisualStyleBackColor = true;
             this.rbFemale.CheckedChanged += new System.EventHandler(this.rbFemale_CheckedChanged);
+            // 
+            // rbMale
+            // 
+            this.rbMale.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbMale.Image = global::PresentationLayer.Properties.Resources.Man_32;
+            this.rbMale.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.rbMale.Location = new System.Drawing.Point(162, 316);
+            this.rbMale.Name = "rbMale";
+            this.rbMale.Size = new System.Drawing.Size(102, 32);
+            this.rbMale.TabIndex = 6;
+            this.rbMale.TabStop = true;
+            this.rbMale.Text = "Male";
+            this.rbMale.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.rbMale.UseVisualStyleBackColor = true;
+            this.rbMale.CheckedChanged += new System.EventHandler(this.rbMale_CheckedChanged);
             // 
             // dtpDateOfBirth
             // 
@@ -440,21 +455,6 @@
             this.pbImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbImage.TabIndex = 10;
             this.pbImage.TabStop = false;
-            // 
-            // rbMale
-            // 
-            this.rbMale.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rbMale.Image = global::PresentationLayer.Properties.Resources.Man_32;
-            this.rbMale.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.rbMale.Location = new System.Drawing.Point(162, 316);
-            this.rbMale.Name = "rbMale";
-            this.rbMale.Size = new System.Drawing.Size(102, 32);
-            this.rbMale.TabIndex = 6;
-            this.rbMale.TabStop = true;
-            this.rbMale.Text = "Male";
-            this.rbMale.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.rbMale.UseVisualStyleBackColor = true;
-            this.rbMale.CheckedChanged += new System.EventHandler(this.rbMale_CheckedChanged);
             // 
             // frmAddUpdatePerson
             // 

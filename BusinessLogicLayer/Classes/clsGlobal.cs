@@ -4,14 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BusinessLogicLayer
+namespace BusinessLogicLayer.Classes
 {
     public static class clsGlobal
     {
+        public static clsUser CurrentUser { get; set; }
 
     }
 }
-
-
-
-// when check the imagepath isnullorwhitespace, file.exists is enough

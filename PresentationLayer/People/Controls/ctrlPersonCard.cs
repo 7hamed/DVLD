@@ -50,7 +50,6 @@ namespace PresentationLayer.People
             else
                 pbImage.ImageLocation = _Person.ImagePath;
 
-            llEditPersonInfo.Enabled = true;
         }
 
         private void _FillNotExistData()
@@ -87,10 +86,12 @@ namespace PresentationLayer.People
             if (isPersonExist)
             {
                 _FillPersonData();
+                llEditPersonInfo.Enabled = true;
             }
             else
             {
                 MessageBox.Show($"Person with [ {id} ] ID NOT Found.");
+                this.Clear();
             }
 
             return isPersonExist;
@@ -105,13 +106,23 @@ namespace PresentationLayer.People
             if (isPersonExist)
             {
                 _FillPersonData();
+                llEditPersonInfo.Enabled = true;
             }
             else
             {
                 MessageBox.Show($"Person with [ {NationlaNo} ] NationalNo NOT Found.");
+                this.Clear();
             }
 
             return isPersonExist;
+        }
+
+        public void Clear()
+        {
+            _Person = null;
+            isPersonExist = false;
+
+            _FillNotExistData();
         }
 
         private void llEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

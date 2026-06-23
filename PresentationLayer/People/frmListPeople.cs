@@ -23,16 +23,21 @@ namespace PresentationLayer.People
             InitializeComponent();
         }
 
+        private void _loadPeopleData()
+        {
+            string[] columnsName = { "PersonID", "NationalNo", "FirstName", "SecondName", "ThirdName", "LastName", "DateOfBirth", "GenderCaption", "CountryName", "Phone", "Email"};
+            _DataTablePeople = clsPerson.GetAllPeople().DefaultView.ToTable(false, columnsName);
+
+            dgvPeople.DataSource = _DataTablePeople.DefaultView;
+        }
+
         private void _RefreshPoepleData()
         {
             // store last filter status
             int filterIndex = cbFilter.SelectedIndex;
             string filterString = txtFilter.Text;
 
-            string[] columnsName = { "PersonID", "NationalNo", "FirstName", "SecondName", "ThirdName", "LastName", "DateOfBirth", "GenderCaption", "CountryName", "Phone", "Email"};
-            _DataTablePeople = clsPerson.GetAllPeople().DefaultView.ToTable(false, columnsName);
-
-            dgvPeople.DataSource = _DataTablePeople.DefaultView;
+            _loadPeopleData();
 
             // load last filter status
             cbFilter.SelectedIndex = filterIndex;
@@ -153,7 +158,7 @@ namespace PresentationLayer.People
             frmShowDetailsPerson form = new frmShowDetailsPerson((int)dgvPeople.CurrentRow.Cells[0].Value);
             form.ShowDialog();
 
-            _RefreshPoepleData(); // no need to refresh, but if the system in paralel use, there is need to refresh any time...
+            //_RefreshPoepleData(); // no need to refresh, but if the system in paralel use, there is need to refresh any time...
         }
 
 
@@ -162,7 +167,7 @@ namespace PresentationLayer.People
             txtFilter.Text = "";
             txtFilter.Visible = (cbFilter.SelectedIndex != (int)enFilterBy.None);
 
-            _RefreshPoepleData();
+            _ApplyFilter();
         }
 
         private string _RowFilterString(string filteredData)
@@ -224,7 +229,7 @@ namespace PresentationLayer.People
         }
 
 
-        private bool _isCharAllowToWrite(char c)
+        private bool _isCharAllowToWrite(char c) // i need to change this, becuz its over engineering :)
         {
             if (c == '\'') return false;
 
@@ -267,6 +272,16 @@ namespace PresentationLayer.People
         {
             frmFindPerson form = new frmFindPerson();
             form.ShowDialog();
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pbPersonImage_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

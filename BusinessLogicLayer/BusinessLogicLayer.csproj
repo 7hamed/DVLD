@@ -42,8 +42,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Classes\clsAppConfig.cs" />
+    <Compile Include="Classes\clsGlobal.cs" />
     <Compile Include="clsCountry.cs" />
-    <Compile Include="clsGlobal.cs" />
     <Compile Include="clsPerson.cs" />
     <Compile Include="clsUser.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

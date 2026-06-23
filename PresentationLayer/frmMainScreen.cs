@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using PresentationLayer.People;
+using PresentationLayer.Users;
 
 namespace PresentationLayer
 {
@@ -17,11 +18,17 @@ namespace PresentationLayer
         {
             InitializeComponent();
         }
-
-        private void tsmiPeople_Click(object sender, EventArgs e)
-        {
+       
+       private void tsmiPeople_Click(object sender, EventArgs e)
+       {
             frmListPeople frm = new frmListPeople();
+            frm.ShowDialog();
+       }
+
+        private void tsmiUsers_Click(object sender, EventArgs e)
+        {
+            frmListUser frm = new frmListUser();
             frm.ShowDialog();
         }
     }
-}
+} 

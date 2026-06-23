@@ -85,6 +85,7 @@
             this.tsmiUsers.Name = "tsmiUsers";
             this.tsmiUsers.Size = new System.Drawing.Size(122, 68);
             this.tsmiUsers.Text = "Users";
+            this.tsmiUsers.Click += new System.EventHandler(this.tsmiUsers_Click);
             // 
             // tsmiAccountSettings
             // 

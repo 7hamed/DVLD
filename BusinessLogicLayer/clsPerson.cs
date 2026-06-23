@@ -234,5 +234,9 @@ namespace BusinessLogicLayer
             return FirstName + " " + SecondName + " " + ThirdName + " " + LastName;
         }
 
+        static public bool HasUser(int personID)
+        {
+            return clsUserDA.ExistsByPersonID(personID);
+        }
     }
 }

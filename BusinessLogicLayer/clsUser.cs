@@ -124,11 +124,8 @@ namespace BusinessLogicLayer
                         return false;
 
                 case enMode.Update:
-                    if (_UpdateUser())
-                        return true;
-                    else
-                        return false;
-
+                    return _UpdateUser();
+                
                 default:
                     return false;
             }
@@ -139,15 +136,16 @@ namespace BusinessLogicLayer
             return clsUserDA.DeleteUser(id);
         }
 
-        static public bool Exists(int id)
+        static public bool Exists(int userID)
         {
-            return clsUserDA.ExistsByID(id);
+            return clsUserDA.ExistsByID(userID);
         }
 
         static public bool Exists(string userName)
         {
             return clsUserDA.ExistsByUserName(userName);
         }
+
 
     }
 }

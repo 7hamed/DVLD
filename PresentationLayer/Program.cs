@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PresentationLayer.Users;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +17,10 @@ namespace PresentationLayer
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmMainScreen());
+            //Application.Run(new frmMainScreen());
+
+            Application.Run(new frmAddUpdateUser(19));
+
         }
     }
 }

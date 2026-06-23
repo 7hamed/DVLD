@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32.SafeHandles;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -154,7 +155,8 @@ namespace DataAccessLayer
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"select * from Users";
+            string query = @"select u.UserID, u.PersonID, p.FirstName + ' ' + p.SecondName + ' ' + p.ThirdName + ' ' + p.LastName as FullName, u.UserName, u.IsActive, u.Password
+                            from Users u inner join People p on u.PersonID = p.PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -236,8 +238,8 @@ select SCOPE_IDENTITY();";
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"update Users
-set UserName = @userName
-    Password = @password
+set UserName = @userName,
+    Password = @password,
     IsActive = @isActive
 where PersonID = @personID;";
 
@@ -345,6 +347,36 @@ where PersonID = @personID;";
             catch (Exception ex)
             {
                 isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
+
+        static public bool ExistsByPersonID(int personID)
+        {
+            bool isFound = false;
+            
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"select found = 1 from Users where PersonID = @personID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@personID", personID);
+
+            try
+            {
+                connection.Open();
+
+                isFound = (command.ExecuteScalar() != null);
+            }
+            catch (Exception ex)
+            {
+                isFound = false;
+                // write error log
             }
             finally
             {

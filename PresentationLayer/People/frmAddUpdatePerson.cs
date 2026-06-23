@@ -29,7 +29,7 @@ namespace PresentationLayer.People
         private enMode _Mode;
         private int _PersonID;
         private clsPerson _Person;
-        private string _LastImagePathGUID;
+        //private string _LastImagePathGUID;
 
         public frmAddUpdatePerson(int personID = -1)
         {
@@ -137,7 +137,7 @@ namespace PresentationLayer.People
                 case enMode.AddPerson:
                     _Person = new clsPerson(); // new person
                     _AddPersonFormMode();
-                    _LastImagePathGUID = null;
+                    //_LastImagePathGUID = null;
                     break;
 
                 case enMode.UpdatePerson:
@@ -148,7 +148,7 @@ namespace PresentationLayer.People
                         this.Close();
                     }
                     _UpdatePersonFormMode();
-                    _LastImagePathGUID = _Person.ImagePath;
+                    //_LastImagePathGUID = _Person.ImagePath;
                     break;
             }
         }

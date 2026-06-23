@@ -20,7 +20,7 @@ namespace PresentationLayer.People.Controls
             //if (handler != null)
             //{
             //    handler(personID); 
-            //} // both code do same thing
+            //}                                         // both code do same thing
 
             OnPersonSelected?.Invoke(personID);
         }
@@ -40,7 +40,8 @@ namespace PresentationLayer.People.Controls
         }
 
         public clsPerson SelectedPersonInfo { get { return ctrlPersonCardMain.SelectedPersonInfo; } }
-        public int PersonID { get; private set; }
+        public int PersonID { get { return ctrlPersonCardMain.SelectedPersonInfo.ID; } }
+        public bool isPersonExist { get { return ctrlPersonCardMain.isPersonExist; } }
 
 
         public ctrlPersonCardWithFilter()
@@ -76,8 +77,7 @@ namespace PresentationLayer.People.Controls
                         MessageBox.Show("Invalid Person ID. Please enter a valid numeric ID.", "ERROR");
                         return false;
                     }
-
-
+ 
                 case (int)enFilterBy.NationalNo:
                     return ctrlPersonCardMain.LoadPersonData(txtFilter.Text.Trim());
 
@@ -98,25 +98,31 @@ namespace PresentationLayer.People.Controls
 
         }
 
-        private void _SaveDataPersonID(int id)
+        private void _GetDataPersonID(int id)
         {
-            PersonID = id;
+            txtFilter.Text = id.ToString().Trim();
         }
 
         private void btnAddPerson_Click(object sender, EventArgs e)
         {
-            PersonID = -1;
             frmAddUpdatePerson form = new frmAddUpdatePerson();
-            form.DataBack += _SaveDataPersonID;
+            form.DataBack += _GetDataPersonID;
             form.ShowDialog();
 
-            if (PersonID != -1)
+            if (txtFilter.Text != "")
             {
                 cbFilterBy.SelectedIndex = (int)enFilterBy.PersonID;
                 txtFilter.Text = PersonID.ToString();
                 btnSearch.PerformClick();
             }
 
+        }
+
+        public bool LoadPersonData(int personID)
+        {
+            cbFilterBy.SelectedIndex = (int)enFilterBy.PersonID;
+            txtFilter.Text = personID.ToString();
+            return _FindPerson();
         }
 
 
@@ -140,7 +146,10 @@ namespace PresentationLayer.People.Controls
             }
         }
 
-
-
+        private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtFilter.Text = "";
+            ctrlPersonCardMain.Clear();
+        }
     }
 }
