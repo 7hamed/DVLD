@@ -155,7 +155,7 @@ namespace DataAccessLayer
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"select u.UserID, u.PersonID, p.FirstName + ' ' + p.SecondName + ' ' + p.ThirdName + ' ' + p.LastName as FullName, u.UserName, u.IsActive, u.Password
+            string query = @"select u.UserID, u.PersonID, p.FirstName + ' ' + p.SecondName + ' ' + ISNULL(p.ThirdName + ' ', '') + p.LastName as FullName, u.UserName, u.IsActive, u.Password
                             from Users u inner join People p on u.PersonID = p.PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
