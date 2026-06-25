@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PresentationLayer.Login;
+using BusinessLogicLayer.Classes;
 
 namespace PresentationLayer
 {
@@ -18,9 +20,15 @@ namespace PresentationLayer
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmMainScreen());
 
-           // Application.Run(new frmAddUpdateUser());
+            do
+            {
+                Application.Run(new frmLogin());
+
+                if (clsGlobal.CurrentUser != null)
+                    Application.Run(new frmMainScreen());
+
+            } while (clsGlobal.CurrentUser == null);
 
         }
     }

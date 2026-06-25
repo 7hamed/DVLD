@@ -1,4 +1,5 @@
-﻿using DataAccessLayer;
+﻿using BusinessLogicLayer.Classes;
+using DataAccessLayer;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,6 +12,7 @@ namespace BusinessLogicLayer
 {
     public class clsUser
     {
+        public enum enLoginResult { UserNameError = 1, PasswordError = 2, NotActive = 3, Successful = 4}
         private enum enMode { AddNew = 0, Update = 1};
 
         private enMode _Mode;
@@ -146,6 +148,36 @@ namespace BusinessLogicLayer
             return clsUserDA.ExistsByUserName(userName);
         }
 
+        static public enLoginResult Login(string userName, string Password)
+        {
+            clsUser user = clsUser.Find(userName);
+
+            if (user == null)
+                return enLoginResult.UserNameError;
+
+            else if (user.Password != Password)
+                return enLoginResult.PasswordError;
+
+            else if (!user.isActive)
+                return enLoginResult.NotActive;
+
+            else
+            {
+                clsGlobal.CurrentUser = user;
+                return enLoginResult.Successful;
+            }
+                
+        }
+
+        static public void Logout()
+        {
+            clsGlobal.CurrentUser = null;
+        }
+
+        static public bool IsCurrentUser(clsUser user)
+        {
+            return clsGlobal.CurrentUser == user;
+        }
 
     }
 }

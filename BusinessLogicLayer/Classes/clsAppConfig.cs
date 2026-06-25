@@ -6,9 +6,11 @@ using System.Threading.Tasks;
 
 namespace BusinessLogicLayer.Classes
 {
-    internal static class clsAppConfig
+    public static class clsAppConfig
     {
         public static string PersonImagesFolderPath = @"C:\Users\hamed\source\repos\DVLD_Person_Images";
+
+        public static string RememberMeFilePath = @"C:\Users\hamed\source\repos\DVLD_Person_Images\RememberMe.txt";
 
     }
 }

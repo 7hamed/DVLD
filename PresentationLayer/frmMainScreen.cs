@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BusinessLogicLayer;
 using PresentationLayer.People;
 using PresentationLayer.Users;
 
@@ -29,6 +30,12 @@ namespace PresentationLayer
         {
             frmListUser frm = new frmListUser();
             frm.ShowDialog();
+        }
+
+        private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            clsUser.Logout();
+            this.Close();
         }
     }
 } 
