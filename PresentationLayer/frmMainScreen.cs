@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using BusinessLogicLayer;
 using PresentationLayer.People;
 using PresentationLayer.Users;
+using BusinessLogicLayer.Classes;
 
 namespace PresentationLayer
 {
@@ -36,6 +37,19 @@ namespace PresentationLayer
         {
             clsUser.Logout();
             this.Close();
+        }
+
+        private void currentUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmShowDetailsUser frm = new frmShowDetailsUser(clsGlobal.CurrentUser.ID);
+            frm.Title = "Current User Details";
+            frm.ShowDialog();
+        }
+
+        private void chnagePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmChangeUserPassword frm = new frmChangeUserPassword(clsGlobal.CurrentUser.ID);
+            frm.ShowDialog();
         }
     }
 } 

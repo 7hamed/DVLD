@@ -43,7 +43,7 @@
             // 
             // msMainScreen
             // 
-            this.msMainScreen.BackColor = System.Drawing.Color.OldLace;
+            this.msMainScreen.BackColor = System.Drawing.Color.LemonChiffon;
             this.msMainScreen.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.msMainScreen.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsmiApplications,
@@ -59,35 +59,39 @@
             // 
             // tsmiApplications
             // 
+            this.tsmiApplications.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.tsmiApplications.Image = global::PresentationLayer.Properties.Resources.Applications_64;
             this.tsmiApplications.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiApplications.Name = "tsmiApplications";
-            this.tsmiApplications.Size = new System.Drawing.Size(170, 68);
+            this.tsmiApplications.Size = new System.Drawing.Size(174, 68);
             this.tsmiApplications.Text = "Applications";
             // 
             // tsmiPeople
             // 
+            this.tsmiPeople.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.tsmiPeople.Image = global::PresentationLayer.Properties.Resources.People_64;
             this.tsmiPeople.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiPeople.Name = "tsmiPeople";
-            this.tsmiPeople.Size = new System.Drawing.Size(132, 68);
+            this.tsmiPeople.Size = new System.Drawing.Size(134, 68);
             this.tsmiPeople.Text = "People";
             this.tsmiPeople.Click += new System.EventHandler(this.tsmiPeople_Click);
             // 
             // tsmiDrivers
             // 
+            this.tsmiDrivers.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.tsmiDrivers.Image = global::PresentationLayer.Properties.Resources.Drivers_64;
             this.tsmiDrivers.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiDrivers.Name = "tsmiDrivers";
-            this.tsmiDrivers.Size = new System.Drawing.Size(133, 68);
+            this.tsmiDrivers.Size = new System.Drawing.Size(137, 68);
             this.tsmiDrivers.Text = "Drivers";
             // 
             // tsmiUsers
             // 
+            this.tsmiUsers.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.tsmiUsers.Image = global::PresentationLayer.Properties.Resources.Users_2_64;
             this.tsmiUsers.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiUsers.Name = "tsmiUsers";
-            this.tsmiUsers.Size = new System.Drawing.Size(122, 68);
+            this.tsmiUsers.Size = new System.Drawing.Size(126, 68);
             this.tsmiUsers.Text = "Users";
             this.tsmiUsers.Click += new System.EventHandler(this.tsmiUsers_Click);
             // 
@@ -98,10 +102,11 @@
             this.chnagePasswordToolStripMenuItem,
             this.toolStripSeparator1,
             this.signOutToolStripMenuItem});
+            this.tsmiAccountSettings.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.tsmiAccountSettings.Image = global::PresentationLayer.Properties.Resources.account_settings_64;
             this.tsmiAccountSettings.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.tsmiAccountSettings.Name = "tsmiAccountSettings";
-            this.tsmiAccountSettings.Size = new System.Drawing.Size(198, 68);
+            this.tsmiAccountSettings.Size = new System.Drawing.Size(206, 68);
             this.tsmiAccountSettings.Text = "Account Settings";
             // 
             // currentUserInfoToolStripMenuItem
@@ -109,12 +114,14 @@
             this.currentUserInfoToolStripMenuItem.Name = "currentUserInfoToolStripMenuItem";
             this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.currentUserInfoToolStripMenuItem.Text = "Current User Info";
+            this.currentUserInfoToolStripMenuItem.Click += new System.EventHandler(this.currentUserInfoToolStripMenuItem_Click);
             // 
             // chnagePasswordToolStripMenuItem
             // 
             this.chnagePasswordToolStripMenuItem.Name = "chnagePasswordToolStripMenuItem";
             this.chnagePasswordToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.chnagePasswordToolStripMenuItem.Text = "Chnage Password";
+            this.chnagePasswordToolStripMenuItem.Click += new System.EventHandler(this.chnagePasswordToolStripMenuItem_Click);
             // 
             // toolStripSeparator1
             // 
@@ -134,6 +141,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1077, 562);
             this.Controls.Add(this.msMainScreen);
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.msMainScreen;
             this.Name = "frmMainScreen";

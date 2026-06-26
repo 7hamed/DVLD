@@ -179,8 +179,8 @@ namespace PresentationLayer.Users
             }
             else
             {
-                MessageBox.Show("there is problem happen, maybe in database");
-            }       
+                MessageBox.Show("", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void tsmDelete_Click(object sender, EventArgs e)
@@ -189,8 +189,51 @@ namespace PresentationLayer.Users
             {
                 clsUser.Delete(userID);
             }
+            else
+            {
+                MessageBox.Show("", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
             _RefreshUsersData();
+        }
+
+        private void tsmShowDetails_Click(object sender, EventArgs e)
+        {
+            if (int.TryParse(dgvUsers.CurrentRow.Cells[0].Value.ToString(), out int userID))
+            {
+                frmShowDetailsUser frm = new frmShowDetailsUser(userID);
+                frm.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            _RefreshUsersData();
+        }
+
+        private void tsmSendMail_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("this feature not build [stup]");
+        }
+
+        private void tsmPhoneCall_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("this feature not build [stup]");
+        }
+
+        private void tsmChangePassword_Click(object sender, EventArgs e)
+        {
+            if (int.TryParse(dgvUsers.CurrentRow.Cells[0].Value.ToString(), out int userID))
+            {
+                frmChangeUserPassword frm = new frmChangeUserPassword(userID);
+                frm.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
         }
     }
 }
