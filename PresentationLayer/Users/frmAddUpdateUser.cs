@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Classes;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -40,14 +41,15 @@ namespace PresentationLayer.Users
         private void _NextButtonStyle()
         {
             btnSave.Text = "Next";
-            btnSave.BackColor = SystemColors.Control; // light blue
-
+            btnSave.BackColor = SystemColors.Control;
+            this.AcceptButton = null;
         }
 
         private void _SaveButtonStyle()
         {
             btnSave.Text = "Save";
             btnSave.BackColor = Color.FromArgb(128, 255, 128);
+            this.AcceptButton = btnSave;
         }
 
         private void _ChangeButtonStyle()
@@ -82,7 +84,6 @@ namespace PresentationLayer.Users
             txtConfirmPassword.Text = "";
             chbActive.Checked = true;
             ctrlPersonCardWithFilterMain.ShowAddPersonButton = true;
-
         }
 
         private void _FillUserData()
@@ -114,6 +115,7 @@ namespace PresentationLayer.Users
                 _FillUserData();
 
             _ChangeButtonStyle();
+            ctrlPersonCardWithFilterMain.FilterFocus();
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -179,6 +181,7 @@ namespace PresentationLayer.Users
 
             _ResetDefaultValues();
             _userID = _user.ID;
+            clsGlobal.CurrentUser = _user; // update the CurrentUser 
             _FillUserData();
 
         }

@@ -36,7 +36,8 @@ namespace PresentationLayer.Users
 
         private void frmShowDetailsUser_Load(object sender, EventArgs e)
         {
-
+            if (!ctrlUserCard1.IsUserExists)
+                this.Close();
         }
     }
 }

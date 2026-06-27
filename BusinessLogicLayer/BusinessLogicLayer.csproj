@@ -43,6 +43,8 @@
   <ItemGroup>
     <Compile Include="Classes\clsAppConfig.cs" />
     <Compile Include="Classes\clsGlobal.cs" />
+    <Compile Include="Classes\clsSettingsManager.cs" />
+    <Compile Include="Classes\clsValidation.cs" />
     <Compile Include="clsCountry.cs" />
     <Compile Include="clsPerson.cs" />
     <Compile Include="clsUser.cs" />

@@ -12,7 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using PresentationLayer.Classes;
+using BusinessLogicLayer.Classes;
 
 // do a Delegate to return PersonID
 
@@ -294,7 +294,7 @@ namespace PresentationLayer.People
                 return;
             }
 
-            if(!clsValidation.isValidEmail(txt.Text))
+            if(!clsValidation.IsValidEmail(txt.Text))
             {
                 e.Cancel = true;
                 errpAddUpdatePerson.SetError(txt, "Email format not correct");

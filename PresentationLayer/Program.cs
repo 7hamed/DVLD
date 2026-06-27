@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using PresentationLayer.Login;
 using BusinessLogicLayer.Classes;
+using System.IO;
 
 namespace PresentationLayer
 {
@@ -21,14 +22,8 @@ namespace PresentationLayer
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            do
-            {
-                Application.Run(new frmLogin());
-
-                if (clsGlobal.CurrentUser != null)
-                    Application.Run(new frmMainScreen());
-
-            } while (clsGlobal.CurrentUser == null);
+            Directory.CreateDirectory(clsAppConfig.PersonImagesFolderPath);
+            Application.Run(new frmLogin());
 
         }
     }

@@ -36,6 +36,13 @@ namespace PresentationLayer.Users
             this.Close();
         }
 
+        private void _ResetDefuaultData()
+        {
+            txtNewPassword.Text = "";
+            txtCurrentPassword.Text = "";
+            txtConfirmNewPassword.Text = "";
+        }
+
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
@@ -62,10 +69,7 @@ namespace PresentationLayer.Users
                 MessageBox.Show("Password NOT changed !", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-            txtNewPassword.Text = "";
-            txtCurrentPassword.Text = "";
-            txtConfirmNewPassword.Text = "";
-
+            _ResetDefuaultData();
         }
 
         private void TextBox_EmptyValidation(object sender, CancelEventArgs e)
@@ -106,7 +110,11 @@ namespace PresentationLayer.Users
 
         private void frmChangeUserPassword_Load(object sender, EventArgs e)
         {
+            if (!ctrlUserCard1.IsUserExists)
+                this.Close();
+
             _User = ctrlUserCard1.SelectedUserInfo;
+            _ResetDefuaultData();
         }
     }
 } 

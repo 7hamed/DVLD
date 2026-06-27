@@ -83,7 +83,7 @@
             this.chbRememberMe.Location = new System.Drawing.Point(518, 270);
             this.chbRememberMe.Name = "chbRememberMe";
             this.chbRememberMe.Size = new System.Drawing.Size(141, 24);
-            this.chbRememberMe.TabIndex = 32;
+            this.chbRememberMe.TabIndex = 2;
             this.chbRememberMe.Text = "Remember Me";
             this.chbRememberMe.UseVisualStyleBackColor = true;
             // 
@@ -114,7 +114,7 @@
             this.txtPassword.Location = new System.Drawing.Point(518, 224);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(200, 26);
-            this.txtPassword.TabIndex = 30;
+            this.txtPassword.TabIndex = 1;
             // 
             // txtUserName
             // 
@@ -123,7 +123,7 @@
             this.txtUserName.Location = new System.Drawing.Point(518, 181);
             this.txtUserName.Name = "txtUserName";
             this.txtUserName.Size = new System.Drawing.Size(200, 26);
-            this.txtUserName.TabIndex = 29;
+            this.txtUserName.TabIndex = 0;
             // 
             // btnClose
             // 
@@ -136,6 +136,7 @@
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(31, 30);
             this.btnClose.TabIndex = 36;
+            this.btnClose.TabStop = false;
             this.btnClose.Text = "X";
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
@@ -149,7 +150,7 @@
             this.btnLogin.Location = new System.Drawing.Point(617, 339);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(101, 36);
-            this.btnLogin.TabIndex = 37;
+            this.btnLogin.TabIndex = 3;
             this.btnLogin.Text = "Login";
             this.btnLogin.UseVisualStyleBackColor = false;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
@@ -188,6 +189,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmLogin";
             this.Load += new System.EventHandler(this.frmLogin_Load);
+            this.Shown += new System.EventHandler(this.frmLogin_Shown);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();

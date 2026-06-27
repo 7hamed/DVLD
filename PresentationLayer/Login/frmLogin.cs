@@ -19,13 +19,6 @@ namespace PresentationLayer.Login
         private string UserName { get { return txtUserName.Text.Trim(); } }
         private string Password { get { return txtPassword.Text.Trim(); } }
 
-        struct stUserInfo 
-        {
-            public bool RememberMe;
-            public string UserName;
-            public string Password;
-        }
-
         public frmLogin()
         {
             InitializeComponent();
@@ -33,38 +26,15 @@ namespace PresentationLayer.Login
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            clsGlobal.CurrentUser = new clsUser(); // new user with empty data. for close the program
             this.Close();
         }
 
-        static private string _UserInfoToString(stUserInfo userInfo)
-        {
-            return userInfo.RememberMe + ";" + userInfo.UserName + ";" + userInfo.Password;
-        }
-
-        static private stUserInfo _StringToUserInfo(string[] data)
-        {
-            return new stUserInfo {RememberMe = bool.Parse(data[0]), UserName = data[1], Password = data[2] };
-        }
-
-        static private string[] _SplitUserInfoDataString(string data)
-        {
-            return data.Split(';');            
-        }
-
-        private void _SaveUserDataToRememberMe()
-        {
-            stUserInfo userinfo = new stUserInfo { RememberMe = chbRememberMe.Checked, UserName = clsGlobal.CurrentUser.UserName, Password = clsGlobal.CurrentUser.Password };
-
-            File.WriteAllText(clsAppConfig.RememberMeFilePath, _UserInfoToString(userinfo));
-        }
 
         private void _LoginButtonPressedStyle()
         {
             btnLogin.Text = "Loging in...";
             btnLogin.BackColor = Color.Khaki;
         }
-
         private void _LoginButtonReleasedStyle()
         {
             btnLogin.Text = "Login";
@@ -81,11 +51,8 @@ namespace PresentationLayer.Login
             switch (result)
             {
                 case clsUser.enLoginResult.UserNameError:
-                    MessageBox.Show("Invalid UserName");
-                    break;
-
                 case clsUser.enLoginResult.PasswordError:
-                    MessageBox.Show("Invalid Password");
+                    MessageBox.Show("Invalid UserName / Password", "ERROR");
                     break;
 
                 case clsUser.enLoginResult.NotActive:
@@ -93,8 +60,11 @@ namespace PresentationLayer.Login
                     break;
 
                 case clsUser.enLoginResult.Successful:
-                    _SaveUserDataToRememberMe();
-                    this.Close();
+
+                    clsSettingsManager.RememberUserNameAndPassword((chbRememberMe.Checked ? UserName : ""), Password);
+                    frmMainScreen frm = new frmMainScreen(this);
+                    this.Hide();
+                    frm.ShowDialog();
                     break;
 
                 default:
@@ -109,23 +79,25 @@ namespace PresentationLayer.Login
         private void frmLogin_Load(object sender, EventArgs e)
         {
             clsGlobal.CurrentUser = null;
-            
-            string userInfoString = File.ReadAllText(clsAppConfig.RememberMeFilePath);
-            stUserInfo userInfo = _StringToUserInfo(_SplitUserInfoDataString(userInfoString));
 
-            if (userInfo.RememberMe)
+            txtUserName.Text = "";
+            txtPassword.Text = "";
+            chbRememberMe.Checked = false;
+
+            string userName = "";
+            string password = "";
+            if (clsSettingsManager.GetStoredCredential(ref userName, ref password))
             {
-                txtUserName.Text = userInfo.UserName;
-                txtPassword.Text = userInfo.Password;
-                chbRememberMe.Checked = userInfo.RememberMe;
-            }
-            else
-            {
-                txtUserName.Text = "";
-                txtPassword.Text = "";
-                chbRememberMe.Checked = false;
+                txtUserName.Text = userName;
+                txtPassword.Text = password;
+                chbRememberMe.Checked = true;
             }
 
+        }
+
+        private void frmLogin_Shown(object sender, EventArgs e)
+        {
+            btnLogin.Focus();
         }
     }
 }

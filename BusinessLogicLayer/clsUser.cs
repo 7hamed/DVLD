@@ -169,11 +169,17 @@ namespace BusinessLogicLayer
                 
         }
 
-        static public void Logout()
+        static public void LogoutCurrentUser()
         {
             clsGlobal.CurrentUser = null;
         }
-
+        public void Logout()
+        {
+            if (this == clsGlobal.CurrentUser)
+                clsGlobal.CurrentUser = null;
+            else
+                throw new Exception($"this user with {this.ID} ID is not the Current User ! ");
+        }
         static public bool IsCurrentUser(clsUser user)
         {
             return clsGlobal.CurrentUser == user;

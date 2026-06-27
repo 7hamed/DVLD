@@ -8,9 +8,22 @@ namespace BusinessLogicLayer.Classes
 {
     public static class clsAppConfig
     {
-        public static string PersonImagesFolderPath = @"C:\Users\hamed\source\repos\DVLD_Person_Images";
+        public static string PersonImagesFolderPath
+        {
+            get
+            {
+                string CurrentPath = System.IO.Directory.GetCurrentDirectory();
+                return CurrentPath + @"\DVLD_Person_Images";
+            }
+        }
 
-        public static string RememberMeFilePath = @"C:\Users\hamed\source\repos\DVLD_Person_Images\RememberMe.txt";
-
+        public static string RememberMeFilePath
+        {
+            get
+            {
+                string CurrentPath = System.IO.Directory.GetCurrentDirectory();
+                return CurrentPath + @"\Data.txt";
+            }
+        }
     }
 }

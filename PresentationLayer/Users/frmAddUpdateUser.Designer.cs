@@ -32,6 +32,7 @@
             this.lblTitle = new System.Windows.Forms.Label();
             this.tabcontrolAddUpdateUser = new System.Windows.Forms.TabControl();
             this.tabpagePerson = new System.Windows.Forms.TabPage();
+            this.ctrlPersonCardWithFilterMain = new PresentationLayer.People.Controls.ctrlPersonCardWithFilter();
             this.tabpageUser = new System.Windows.Forms.TabPage();
             this.chbActive = new System.Windows.Forms.CheckBox();
             this.lblThirdName = new System.Windows.Forms.Label();
@@ -44,7 +45,6 @@
             this.txtUserID = new System.Windows.Forms.TextBox();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
-            this.ctrlPersonCardWithFilterMain = new PresentationLayer.People.Controls.ctrlPersonCardWithFilter();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.tabcontrolAddUpdateUser.SuspendLayout();
             this.tabpagePerson.SuspendLayout();
@@ -73,7 +73,7 @@
             this.tabcontrolAddUpdateUser.Name = "tabcontrolAddUpdateUser";
             this.tabcontrolAddUpdateUser.SelectedIndex = 0;
             this.tabcontrolAddUpdateUser.Size = new System.Drawing.Size(920, 530);
-            this.tabcontrolAddUpdateUser.TabIndex = 18;
+            this.tabcontrolAddUpdateUser.TabIndex = 1;
             this.tabcontrolAddUpdateUser.SelectedIndexChanged += new System.EventHandler(this.tabcontrolAddUpdateUser_SelectedIndexChanged);
             this.tabcontrolAddUpdateUser.Deselecting += new System.Windows.Forms.TabControlCancelEventHandler(this.tabcontrolAddUpdateUser_Deselecting);
             // 
@@ -88,6 +88,15 @@
             this.tabpagePerson.TabIndex = 0;
             this.tabpagePerson.Text = "Person";
             this.tabpagePerson.UseVisualStyleBackColor = true;
+            // 
+            // ctrlPersonCardWithFilterMain
+            // 
+            this.ctrlPersonCardWithFilterMain.FilterEnabled = true;
+            this.ctrlPersonCardWithFilterMain.Location = new System.Drawing.Point(35, 23);
+            this.ctrlPersonCardWithFilterMain.Name = "ctrlPersonCardWithFilterMain";
+            this.ctrlPersonCardWithFilterMain.ShowAddPersonButton = false;
+            this.ctrlPersonCardWithFilterMain.Size = new System.Drawing.Size(852, 446);
+            this.ctrlPersonCardWithFilterMain.TabIndex = 3;
             // 
             // tabpageUser
             // 
@@ -229,15 +238,6 @@
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // ctrlPersonCardWithFilterMain
-            // 
-            this.ctrlPersonCardWithFilterMain.FilterEnabled = true;
-            this.ctrlPersonCardWithFilterMain.Location = new System.Drawing.Point(35, 23);
-            this.ctrlPersonCardWithFilterMain.Name = "ctrlPersonCardWithFilterMain";
-            this.ctrlPersonCardWithFilterMain.ShowAddPersonButton = false;
-            this.ctrlPersonCardWithFilterMain.Size = new System.Drawing.Size(852, 446);
-            this.ctrlPersonCardWithFilterMain.TabIndex = 0;
             // 
             // errorProvider1
             // 

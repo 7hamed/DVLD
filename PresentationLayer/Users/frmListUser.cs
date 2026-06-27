@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Classes;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -45,22 +46,23 @@ namespace PresentationLayer.Users
         
         private void _ChangeHeadersDataGridView()
         {
-            
-            dgvUsers.Columns[0].HeaderText = "User ID";
-            dgvUsers.Columns[0].Width = 110;
+            if (dgvUsers.Rows.Count > 0)
+            {
+                dgvUsers.Columns[0].HeaderText = "User ID";
+                dgvUsers.Columns[0].Width = 110;
 
-            dgvUsers.Columns[1].HeaderText = "Person ID";
-            dgvUsers.Columns[1].Width = 120;
+                dgvUsers.Columns[1].HeaderText = "Person ID";
+                dgvUsers.Columns[1].Width = 120;
 
-            dgvUsers.Columns[2].HeaderText = "Full Name";
-            dgvUsers.Columns[2].Width = 350;
+                dgvUsers.Columns[2].HeaderText = "Full Name";
+                dgvUsers.Columns[2].Width = 350;
 
-            dgvUsers.Columns[3].HeaderText = "UserName";
-            dgvUsers.Columns[3].Width = 120;
+                dgvUsers.Columns[3].HeaderText = "UserName";
+                dgvUsers.Columns[3].Width = 120;
 
-            dgvUsers.Columns[4].HeaderText = "Is Active";
-            dgvUsers.Columns[4].Width = 120;
-
+                dgvUsers.Columns[4].HeaderText = "Is Active";
+                dgvUsers.Columns[4].Width = 120;
+            }
         }
         private void frmListUser_Load(object sender, EventArgs e)
         {
@@ -129,7 +131,7 @@ namespace PresentationLayer.Users
         }
         private void _ApplyFilter()
         {
-          _dataTableUsers.DefaultView.RowFilter = _RowFilterString(txtFilter.Text);
+            _dataTableUsers.DefaultView.RowFilter = _RowFilterString(txtFilter.Text);
 
             lblRecordNumber.Text = dgvUsers.RowCount.ToString();
         }
@@ -187,11 +189,18 @@ namespace PresentationLayer.Users
         {
             if (int.TryParse(dgvUsers.CurrentRow.Cells[0].Value.ToString(), out int userID))
             {
+                if (clsGlobal.CurrentUser.ID == userID)
+                {
+                    MessageBox.Show("you Can NOT delete the Current User !", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 clsUser.Delete(userID);
+                MessageBox.Show("User has been deleted successfully", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                MessageBox.Show("", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("User is not deleted due to data connected to it.", "Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
             _RefreshUsersData();

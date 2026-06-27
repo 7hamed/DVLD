@@ -11,14 +11,21 @@ using BusinessLogicLayer;
 using PresentationLayer.People;
 using PresentationLayer.Users;
 using BusinessLogicLayer.Classes;
+using PresentationLayer.Login;
+using System.Runtime.InteropServices;
 
 namespace PresentationLayer
 {
     public partial class frmMainScreen : Form
     {
-        public frmMainScreen()
+        private bool _SignOut;
+        private frmLogin _frmLogin;
+        public frmMainScreen(frmLogin frm)
         {
             InitializeComponent();
+
+            _SignOut = false;
+            _frmLogin = frm;
         }
        
        private void tsmiPeople_Click(object sender, EventArgs e)
@@ -35,7 +42,9 @@ namespace PresentationLayer
 
         private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            clsUser.Logout();
+            clsGlobal.CurrentUser.Logout();
+            _frmLogin.Show();
+            _SignOut = true;
             this.Close();
         }
 
@@ -51,5 +60,12 @@ namespace PresentationLayer
             frmChangeUserPassword frm = new frmChangeUserPassword(clsGlobal.CurrentUser.ID);
             frm.ShowDialog();
         }
+
+        private void frmMainScreen_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (!_SignOut)
+                _frmLogin.Close();
+        }
+
     }
 } 

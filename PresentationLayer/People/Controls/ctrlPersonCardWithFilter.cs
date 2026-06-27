@@ -25,7 +25,7 @@ namespace PresentationLayer.People.Controls
             OnPersonSelected?.Invoke(personID);
         }
 
-        private enum enFilterBy { PersonID = 0, NationalNo = 1}
+        private enum enFilterBy { PersonID = 0, NationalNo = 1 }
 
         public bool ShowAddPersonButton
         {
@@ -40,7 +40,7 @@ namespace PresentationLayer.People.Controls
         }
 
         public clsPerson SelectedPersonInfo { get { return ctrlPersonCardMain.SelectedPersonInfo; } }
-        
+
         private int _personID;
         public int PersonID { get { return ctrlPersonCardMain.SelectedPersonInfo.ID; } }
         public bool isPersonExist { get { return ctrlPersonCardMain.isPersonExist; } }
@@ -79,7 +79,7 @@ namespace PresentationLayer.People.Controls
                         MessageBox.Show("Invalid Person ID. Please enter a valid numeric ID.", "ERROR");
                         return false;
                     }
- 
+
                 case (int)enFilterBy.NationalNo:
                     return ctrlPersonCardMain.LoadPersonData(txtFilter.Text.Trim());
 
@@ -155,5 +155,12 @@ namespace PresentationLayer.People.Controls
             txtFilter.Text = "";
             ctrlPersonCardMain.Clear();
         }
+ 
+        public void FilterFocus()
+        {
+            txtFilter.Focus();
+        }
+
     }
+
 }
